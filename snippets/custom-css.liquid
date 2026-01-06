@@ -26,6 +26,108 @@ html:not(.scld) .flavour-block--inner:not(.slick-initialized) {
     overflow: hidden;
 }
 html:not(.scld) .instant-slider:not(.instant-slider-initialized ) .instant-slider-wrapper .instant-slider-slide:nth-child(n+2) {
-    display: none;
+    {% comment %} display: none; {% endcomment %}
+     opacity:0;
+}
+body.template-index .instant-slider-container .instant-slider-wrapper {
+    flex-direction: column;
+}
+.fbundle-left-images .fb-grid .fb-main-wrapper {
+    width: 100%;
+    max-width: 100vw;
+}
+ {% comment %} @media only screen and (max-width: 749px) {
+    .fb-thumbs {
+        width: 100%;
+        max-width: 717px;
+    }
+}
+@media only screen and (max-width: 600px) {
+    .fb-thumbs {
+        max-width: 568px;
+    }
+}
+@media only screen and (max-width: 520px) {
+    .fb-thumbs {
+        max-width: 488px;
+    }
+}
+@media only screen and (max-width: 425px) {
+    .fb-thumbs {
+        max-width: 405px;
+    }
+} {% endcomment %}
+
+.fb-thumbs-wrapper .fb-thumbs {
+    max-width: 100vw !important;
+}
+
+@media(max-width:749px){
+    a>img.instant-image__main {
+        max-height: 20px !important;
+    }
+    section[id*="section_featured_bundle"] .fbundle-right-content {
+        max-width: 100vw;
+    }
+    .fbundle-left-images  .fb-main {
+        scrollbar-width: none;
+        scroll-snap-type: x mandatory !important;
+        overscroll-behavior-x: contain !important;
+        overflow: auto hidden;
+        display: flex;
+        flex-wrap: nowrap;
+    }
+    .section--main-products-container {
+        margin-top: -5px !important;
+    }
+    .section--main-products-container .heading-new-wrapper {
+         margin-bottom:5px !important;
+    }
+    .section--main-products-container .heading-new-wrapper .inner-wrapper span {
+            padding-right: 5px;
+    }
+    main#MainContent {
+        overflow: hidden !important
+    }
+    
+}
+section[id*="section_featured_bundle"] .fb-thumbs-wrapper button.fb-thumb-arrow {
+    display: none !important;
+}
+
+.fb-thumbs {
+    touch-action: unset !important;
+}
+.fbundle-wrapper .section--heading-wrapper h1 {margin-bottom: -15px;}
+{% comment %} html:not(.mainopt):not(.xh) .template-index .__instant img.instant-fill, {% endcomment %}
+html:not(.mainopt):not(.xh) .template-page .fbundle-wrapper .fb-thumbs .fb-thumb:nth-child(n+5) img,
+html:not(.mainopt):not(.xh) .template-page .fb-main-item:not(.is-active) img{
+    opacity:0 !important;
+}
+{% comment %} {% unless template contains 'index' %}
+@media (min-width: 750px) {
+    .fb-thumbs-wrapper {
+        display: none;
+    }
+    .fb-grid {
+        grid-template-columns: 1fr;
+    }
+    .fb-main .fb-main-item {
+        display: block !important;
+    }
+    .fb-main {
+        grid: auto-flow dense / repeat(2, minmax(0, 1fr));
+        gap: calc(1.5rem / 2);
+        align-items: start;
+        transition: height .1s;
+        display: grid;
+    }
+    .fb-main .fb-main-item:first-child {
+        grid-column: span 2;
+    }
+}
+{% endunless %} {% endcomment %}
+ [data-instant-dynamic-content-source="CART_COUNT"] {
+    display: flex !important;
 }
 </style>

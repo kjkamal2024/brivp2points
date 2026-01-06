@@ -17,8 +17,8 @@
         e[o]((e) => {
           if (
             "SCRIPT" === e[d] &&
-            ("web-pixels-manager-setup" === e.id ||
-              e.src.includes('instant-shopify') || e.innerHTML.includes('window.Instant') || e.innerHTML.includes('clarity'))  &&
+            (("web-pixels-manager-setup" === e.id && i) ||
+              e.src.includes('instant-shopify') || e.src.includes('inbox-chat') || e.innerHTML.includes('window.Instant') || e.innerHTML.includes('clarity') || ( i && e.src.includes('https')))  &&
             1 === e.nodeType
           ) {
             if (e.src) {

@@ -1,7 +1,7 @@
 <div class="{% if section.settings.include_margins %}page-width{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
   {% for block in section.blocks %}
     {% capture appblock %}{% render block %}{% endcapture %}
-    {% if appblock contains 'reviews-widget' %}{{ appblock |  replace: ' href=', ' d-href=' }}{% else %}{{ appblock }}{% endif %}
+    {% if appblock contains 'reviews-widget' %}{{ appblock |  replace: ' href="https', ' d-href="https' }}{% else %}{{ appblock }}{% endif %}
   {% endfor %}
 </div>
 

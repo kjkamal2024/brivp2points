@@ -1,5 +1,231 @@
 {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
 
+<style>
+#section-{{section.id}} .section--main-price .blackfriday-badge {
+background-color: {{ section.settings.badge_bg_color }};
+}
+#section-{{section.id}} .section--main-price .blackfriday-badge label{
+color: {{ section.settings.badge_text_color }};
+  font-size: {{ section.settings.badge_font_size }}px;
+  font-weight: {{ section.settings.badge_font_weight }};
+}
+
+#flavour-list>.single-flavor_product{display:none}
+#flavour-list:not(.is-expanded)>.single-flavor_product.is-selected,
+#flavour-list.is-expanded>.single-flavor_product
+{
+display:block
+}
+.section--main-price span.blackfriday-badge {
+margin-left: 10px;
+}
+.section--main-price .blackfriday-badge {
+display: flex;
+align-items: center;
+border-radius: 5px;
+padding: 5px 10px;
+}
+
+.section--main-price .blackfriday-badge label {
+display: inline-block;
+margin: 0;
+text-transform: uppercase;
+letter-spacing:0px;
+font-family: inherit;
+line-height: 1;
+cursor: default;
+}
+.icon-with-text-wrapper .icon-with-text-item {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 5px;
+}
+.icon-with-text-wrapper .icon-with-text-item .icon-with-text-text{
+color: #000;
+line-height: normal;
+}
+.icon-with-text-wrapper .icon-with-text-item .icon-with-text-image {
+max-width: 25px;
+width: 100%;
+}
+.icon-with-text-wrapper .icon-with-text-item .icon-with-text-image img {
+display: block;
+width: 100%;
+}
+
+
+@media only screen and (max-width:768px){
+.icon-with-text-wrapper .icon-with-text-item .icon-with-text-image{
+max-width: 16px;
+height: 16px;
+}
+}
+
+@media only screen and (max-width:600px){
+.icon-with-text-wrapper .icon-with-text-item .icon-with-text-text{
+font-size: 11px;
+}
+}
+
+  .flavour-products-packs .variant-custom-info {
+  margin: 0;
+  font-size: 10px;
+  font-weight: normal;
+  text-transform: none;
+  }
+
+    .heading-new-wrapper {
+    position: relative;
+  }
+  .heading-new-wrapper::before{
+    content:"";
+    height:1px;
+    width:100%;
+    background-color:#000;
+    position:absolute;
+    top:50%;
+    left:50%;
+    font-size: 14px;
+    transform:translate(-50% , -50%);
+  }
+  .heading-new-wrapper .inner-wrapper {
+    z-index: 2;
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    font-family: 'Magilio';
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 400;
+    color: #1E1E1E;
+    background: #fffaf8;
+    padding-inline: 2px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .heading-new-wrapper .inner-wrapper span {
+  display: flex;
+  align-items: center;
+  }
+
+.bundle_atc {
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+  .bundle-atc-wrapper {
+    background: #f3d7c7;
+    border-radius: 14px;
+}
+  .sticky-atc-container .bundle-atc-wrapper ,
+  .sticky-atc-container .bundle_atc {
+    border-radius: 0;
+  }
+  .bundle-atc-wrapper{
+  flex-direction:column;
+  }
+  .bottom-content-atc {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0px;
+  gap: 5px;
+  background-color: #f3d7c7;
+  width: 100%;
+  max-width: 100%;
+  padding-block: 5px;
+  border-radius: 14px;
+  }
+  .bottom-content-atc img{
+  max-width:25px;
+  width:100%;
+  }
+
+  #section-{{section.id}} .bottom-content-atc p 
+  { 
+    font-size:{{section.settings.bottom_atc_button_text_size }}px;
+  }
+  
+  .bottom-content-atc p {
+  margin: 0;
+  font-family: 'Magilio';
+  text-align: center;
+  line-height: normal;
+  }
+
+.payment-img-bottom {
+max-width: 100%;
+width: 100%;
+display: block;
+}
+.payment-img-bottom img{
+display:block;
+width: 100%;
+}
+#section-{{ section.id }} .main-product-heading-area .main-p-heading {
+    font-size: {{ section.settings.main_product_heading_font_size_mobile }}px;
+  }
+
+  #section-{{ section.id }} .main-product-heading-area .main-p-subheading {
+    font-size: {{ section.settings.main_product_subheading_font_size_mobile }}px;
+  }
+
+  #section-{{ section.id }} .main-product-heading-area .flavours_heading {
+    font-size: {{ section.settings.flavours_heading_font_size_mobile }}px;
+  }
+
+  #section-{{ section.id }} .main-product-heading-area .flavours_subheading-text {
+    font-size: {{ section.settings.flavours_subheading_font_size_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #section-{{ section.id }} .main-product-heading-area .main-p-heading {
+      font-size: {{ section.settings.main_product_heading_font_size_desktop }}px;
+    }
+
+    #section-{{ section.id }} .main-product-heading-area .main-p-subheading {
+      font-size: {{ section.settings.main_product_subheading_font_size_desktop }}px;
+    }
+
+    #section-{{ section.id }} .main-product-heading-area .flavours_heading {
+      font-size: {{ section.settings.flavours_heading_font_size_desktop }}px;
+    }
+
+    #section-{{ section.id }} .main-product-heading-area .flavours_subheading-text {
+      font-size: {{ section.settings.flavours_subheading_font_size_desktop }}px;
+    }
+  }
+
+  /* Sticky bundle ATC bar */
+.bundle-atc-wrapper--sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  background: #ffffff;
+  padding: 8px 16px 12px;
+  box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.15);
+  display: none; /* controlled by JS */
+}
+
+/* Make inner content stretch nicely */
+.bundle-atc-wrapper--sticky .bundle_atc {
+  width: 100%;
+}
+
+ /* Optional: hide sticky on desktop */
+@media (min-width: 1024px) {
+  .bundle-atc-wrapper--sticky {
+    display: none !important;
+  }
+}
+
+</style>
+
 {% liquid
   assign product = section.settings.product
   if product == blank
@@ -31,111 +257,128 @@
             </p>
           {% else %}
             <div class="fb-grid">
-              <div class="fb-thumbs" role="list">
-                {% for m in product.media %}
-                  <button
-                    class="fb-thumb{% if forloop.first %} is-active{% endif %}"
-                    role="listitem"
-                    type="button"
-                    aria-label="Show image {{ forloop.index }}"
-                    data-target="main-{{ section.id }}"
-                    data-media-id="media-{{ section.id }}-{{ m.id }}"
-                  >
-                    {% if m.media_type == 'image' %}
-                      {{
-                        m
-                        | image_url: width: 180
-                        | image_tag:
-                          loading: 'lazy',
-                          widths: '90,120,180',
-                          sizes: '90px',
-                          class: 'fb-thumb-img',
-                          alt: m.alt
-                        | default: product.title
-                      }}
-                    {% else %}
-                      {{
-                        m.preview_image
-                        | image_url: width: 180
-                        | image_tag:
-                          loading: 'lazy',
-                          widths: '90,120,180',
-                          sizes: '90px',
-                          class: 'fb-thumb-img',
-                          alt: m.alt
-                        | default: product.title
-                      }}
-                    {% endif %}
-                  </button>
-                {% endfor %}
-              </div>
-
-              <div class="fb-main">
-                {% for m in product.media %}
-                  <div
-                    id="media-{{ section.id }}-{{ m.id }}"
-                    class="fb-main-item{% if forloop.first %} is-active{% endif %}"
-                    aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
-                  >
-                    {% case m.media_type %}
-                      {% when 'image' %}
-                        {% if forloop.first %}                          {{
-                            m
-                            | image_url: width: 1600
-                            | image_tag:
-                              loading: 'eager',
-                              fetchpriority: 'high',
-                              widths: '800,1200,1600',
-                              sizes: '(min-width: 990px) 900px, 100vw',
-                              class: 'fb-main-img',
-                              alt: m.alt
-                            | default: product.title
-                          }}
-                        {% else %}
-                          {{
-                            m
-                            | image_url: width: 1600
-                            | image_tag:
-                              loading: 'lazy',
-                              fetchpriority: 'auto',
-                              widths: '800,1200,1600',
-                              sizes: '(min-width: 990px) 900px, 100vw',
-                              class: 'fb-main-img',
-                              alt: m.alt
-                            | default: product.title
-                          }}
-                        {% endif %}
-
-{% when 'video' %}
-  {{ m | video_tag: muted: true, loop: true, playsinline: true, controls: true, class: 'fb-main-video' | replace: 'preload="metadata"', 'lazyvideo preload="none"' | replace: ' poster=', ' data-poster=' }}
-
-{% when 'external_video' %}
-  {%- capture ev -%}{{ m | external_video_tag: class: 'fb-main-video' }}{%- endcapture -%}
-  {%- if m.host == 'youtube' -%}
-    {{ ev | replace: 'feature=oembed', 'feature=oembed&autoplay=1&mute=1&playsinline=1&controls=1&loop=1&rel=0' }}
-  {%- elsif m.host == 'vimeo' -%}
-    {{ ev | replace: 'autopause=0', 'autopause=0&autoplay=1&muted=1&background=1&loop=1' }}
-  {%- else -%}
-    {{ ev }}
-  {%- endif -%}
-
-                      {% when 'model' %}
-                        {{ m | model_viewer_tag: class: 'fb-main-model' }}
+              <div class="fb-thumbs-wrapper">
+                <button class="fb-thumb-arrow fb-thumb-left" data-dir="prev">
+                  <svg width="64px" height="64px" viewBox="0 0 48 48" version="1" xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 48 48" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <polygon fill="#ffffff" points="30.9,43 34,39.9 18.1,24 34,8.1 30.9,5 12,24"></polygon> </g></svg>
+                </button>
+                <div class="fb-thumbs" role="list">
+                  {% for m in product.media %}
+                    <button
+                      class="fb-thumb{% if forloop.first %} is-active{% endif %}"
+                      role="listitem"
+                      type="button"
+                      aria-label="Show image {{ forloop.index }}"
+                      data-target="main-{{ section.id }}"
+                      data-media-id="media-{{ section.id }}-{{ m.id }}"
+                    >
+                      {% if m.media_type == 'image' %}
+                        {{
+                          m
+                          | image_url: width: 180
+                          | image_tag:
+                            loading: 'lazy',
+                            widths: '90,120,180',
+                            sizes: '90px',
+                            class: 'fb-thumb-img',
+                            alt: m.alt
+                          | default: product.title
+                        }}
                       {% else %}
                         {{
                           m.preview_image
-                          | image_url: width: 1600
+                          | image_url: width: 180
                           | image_tag:
                             loading: 'lazy',
-                            widths: '800,1200,1600',
-                            sizes: '(min-width: 990px) 900px, 100vw',
-                            class: 'fb-main-img',
-                            alt: product.title
+                            widths: '90,120,180',
+                            sizes: '90px',
+                            class: 'fb-thumb-img',
+                            alt: m.alt
+                          | default: product.title
                         }}
-                    {% endcase %}
-                  </div>
-                {% endfor %}
+                      {% endif %}
+                    </button>
+                  {% endfor %}
+                </div>
+                <button class="fb-thumb-arrow fb-thumb-right" data-dir="next">
+                  <svg width="64px" height="64px" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M364.8 106.666667L298.666667 172.8 637.866667 512 298.666667 851.2l66.133333 66.133333L768 512z" fill="#ffffff"></path></g></svg>
+                </button>
               </div>
+
+              <div class="fb-main-wrapper">
+                <button class="fb-arrow fb-arrow-left" data-dir="prev">
+                  <svg width="64px" height="64px" viewBox="0 0 48 48" version="1" xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 48 48" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <polygon fill="#ffffff" points="30.9,43 34,39.9 18.1,24 34,8.1 30.9,5 12,24"></polygon> </g></svg>
+                </button>
+                <div class="fb-main">
+                  {% for m in product.media %}
+                    <div
+                      id="media-{{ section.id }}-{{ m.id }}"
+                      class="fb-main-item{% if forloop.first %} is-active{% endif %}"
+                      aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+                    >
+                      {% case m.media_type %}
+                        {% when 'image' %}
+                          {% if forloop.first %}                          {{
+                              m
+                              | image_url: width: 1600
+                              | image_tag:
+                                loading: 'eager',
+                                fetchpriority: 'high',
+                                widths: '800,1200,1600',
+                                sizes: '(min-width: 990px) 900px, 100vw',
+                                class: 'fb-main-img',
+                                alt: m.alt
+                              | default: product.title
+                            }}
+                          {% else %}
+                            {{
+                              m
+                              | image_url: width: 1600
+                              | image_tag:
+                                loading: 'lazy',
+                                fetchpriority: 'auto',
+                                widths: '800,1200,1600',
+                                sizes: '(min-width: 990px) 900px, 100vw',
+                                class: 'fb-main-img',
+                                alt: m.alt
+                              | default: product.title
+                            }}
+                          {% endif %}
+
+                          {% when 'video' %}
+                            {{ m | video_tag: muted: true, loop: true, playsinline: true, controls: true, class: 'fb-main-video' | replace: 'preload="metadata"', 'lazyvideo preload="none"' | replace: ' poster=', ' data-poster=' }}
+
+                          {% when 'external_video' %}
+                            {%- capture ev -%}{{ m | external_video_tag: class: 'fb-main-video' }}{%- endcapture -%}
+                            {%- if m.host == 'youtube' -%}
+                              {{ ev | replace: 'feature=oembed', 'feature=oembed&autoplay=1&mute=1&playsinline=1&controls=1&loop=1&rel=0' }}
+                            {%- elsif m.host == 'vimeo' -%}
+                              {{ ev | replace: 'autopause=0', 'autopause=0&autoplay=1&muted=1&background=1&loop=1' }}
+                            {%- else -%}
+                              {{ ev }}
+                            {%- endif -%}
+
+                        {% when 'model' %}
+                          {{ m | model_viewer_tag: class: 'fb-main-model' }}
+                        {% else %}
+                          {{
+                            m.preview_image
+                            | image_url: width: 1600
+                            | image_tag:
+                              loading: 'lazy',
+                              widths: '800,1200,1600',
+                              sizes: '(min-width: 990px) 900px, 100vw',
+                              class: 'fb-main-img',
+                              alt: product.title
+                          }}
+                      {% endcase %}
+                    </div>
+                  {% endfor %}
+                </div>
+                <button class="fb-arrow fb-arrow-right" data-dir="next">
+                  <svg width="64px" height="64px" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M364.8 106.666667L298.666667 172.8 637.866667 512 298.666667 851.2l66.133333 66.133333L768 512z" fill="#ffffff"></path></g></svg>
+                </button>
+              </div>
+
             </div>
           {% endif %}
         </div>
@@ -172,6 +415,15 @@ document.addEventListener('DOMContentLoaded', function () {
               {% endif %}
             </h1>
           </div>
+
+          <div class="section--main-price-wrapper-area">
+          {% if section.settings.enable_lowest_price and section.settings.lowest_price_text != blank %}
+          {% assign variantcompareprice = product.selected_or_first_available_variant.compare_at_price | money %}
+          {% capture variantcomparepricehtml %}<span class="lowest--compare-price">{{variantcompareprice }}</span>{% endcapture %}
+          <div class="section--maing-lowest-price-note" style="font-size:{{section.settings.lowest_price_font }}px;">
+            {{section.settings.lowest_price_text | replace:'[compare_price]',variantcomparepricehtml  }}
+          </div>
+          {% endif %}
           <div class="section--main-price">
             {% if product and product.selected_or_first_available_variant %}
               {% assign v = product.selected_or_first_available_variant %}
@@ -183,14 +435,46 @@ document.addEventListener('DOMContentLoaded', function () {
                 {{- v.compare_at_price | money -}}
               </span>
             {% endif %}
+            {% if section.settings.enable_black_badge and section.settings.black_badge_text != blank %}
+            <span class="blackfriday-badge"><label>{{section.settings.black_badge_text}}</label></span>
+            {% endif %}
           </div>
+         </div>
+
+          {% assign new_icon_text = section.blocks | where: "type", "new-icon-with-text" %}
+          {% if new_icon_text.size > 0 %}
+          <div class="section--main-icon-with-text">
+          <div class="icon-with-text-wrapper">
+
+          {% for block in new_icon_text %}
+          {% if block.type == 'new-icon-with-text' %}
+          {% for i in (1..3) %}
+          {% assign img_key = 'icon_img_' | append: i %}
+          {% assign content_key = 'icon_content_' | append: i %}
+          {% assign img = block.settings[img_key] %}
+          {% assign content = block.settings[content_key] %}
+          {% if img != blank or content != blank %}
+          <div class="icon-with-text-item">
+          {% if img != blank %}
+          <div class="icon-with-text-image">
+          <img src="{{ img | img_url: '150x' }}" alt="Icon {{ i }}">
+          </div>
+          {% endif %}
+          {% if content != blank %}
+          <div class="icon-with-text-text" style="font-size:{{block.settings.text_font_size}}px;">
+          {{ content }}
+          </div>
+          {% endif %}
+          </div>
+          {% endif %}
+          {% endfor %}
+
+          {% endif %}
+          {% endfor %}
+          </div>
+          </div>
+          {% endif %}
           
-
-
-
-
-
-
  {% assign info_blocks = section.blocks | where: "type", "info_block" %}
 {% if info_blocks.size > 0 %}
   <div class="info-blocks">
@@ -217,7 +501,19 @@ document.addEventListener('DOMContentLoaded', function () {
             {% endif %}
           </div>
           <div class="section--main-products-container">
-            <div class="section--main-products-wrapper">
+                  
+            {% if section.settings.black_month_offer_text != blank %}
+            <div class="heading-new-wrapper">
+            <div class="inner-wrapper">
+            <span class="svg-icon-span">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="15" zoomAndPan="magnify" viewBox="0 0 375 299.999988" height="15" preserveAspectRatio="xMidYMid meet" version="1.0"><defs><clipPath id="08a5c1583d"><path d="M 0 35.929688 L 375 35.929688 L 375 263.179688 L 0 263.179688 Z M 0 35.929688 " clip-rule="nonzero"/></clipPath><clipPath id="c624ab7b93"><path d="M 16.851562 132.332031 L 52.1875 132.332031 L 52.1875 167.667969 L 16.851562 167.667969 Z M 16.851562 132.332031 " clip-rule="nonzero"/></clipPath><clipPath id="61fbff1f39"><path d="M 34.519531 132.332031 C 24.761719 132.332031 16.851562 140.242188 16.851562 150 C 16.851562 159.757812 24.761719 167.667969 34.519531 167.667969 C 44.277344 167.667969 52.1875 159.757812 52.1875 150 C 52.1875 140.242188 44.277344 132.332031 34.519531 132.332031 Z M 34.519531 132.332031 " clip-rule="nonzero"/></clipPath><clipPath id="b9f01a1a85"><path d="M 0.851562 0.332031 L 36.1875 0.332031 L 36.1875 35.667969 L 0.851562 35.667969 Z M 0.851562 0.332031 " clip-rule="nonzero"/></clipPath><clipPath id="4f462e919b"><path d="M 18.519531 0.332031 C 8.761719 0.332031 0.851562 8.242188 0.851562 18 C 0.851562 27.757812 8.761719 35.667969 18.519531 35.667969 C 28.277344 35.667969 36.1875 27.757812 36.1875 18 C 36.1875 8.242188 28.277344 0.332031 18.519531 0.332031 Z M 18.519531 0.332031 " clip-rule="nonzero"/></clipPath><clipPath id="24ffbf48cb"><rect x="0" width="37" y="0" height="36"/></clipPath><clipPath id="4a7ea803c6"><path d="M 16.851562 132.332031 L 52.101562 132.332031 L 52.101562 167.582031 L 16.851562 167.582031 Z M 16.851562 132.332031 " clip-rule="nonzero"/></clipPath><clipPath id="f0c9eede22"><path d="M 34.519531 132.332031 C 24.761719 132.332031 16.851562 140.242188 16.851562 150 C 16.851562 159.757812 24.761719 167.664062 34.519531 167.664062 C 44.277344 167.664062 52.183594 159.757812 52.183594 150 C 52.183594 140.242188 44.277344 132.332031 34.519531 132.332031 Z M 34.519531 132.332031 " clip-rule="nonzero"/></clipPath></defs><g clip-path="url(#08a5c1583d)"><path fill="#f8d1a0" d="M 374.253906 260.9375 L 374.253906 38.046875 C 374.253906 36.808594 373.25 35.804688 372.011719 35.804688 L 112.5 35.804688 C 51.261719 35.804688 1.554688 86.566406 0.746094 149.492188 C 1.554688 212.417969 51.261719 263.179688 112.5 263.179688 L 372.011719 263.179688 C 373.25 263.179688 374.253906 262.175781 374.253906 260.9375 Z M 22.964844 149.492188 C 22.964844 142.398438 28.71875 136.648438 35.8125 136.648438 C 42.90625 136.648438 48.65625 142.398438 48.65625 149.492188 C 48.65625 156.585938 42.90625 162.339844 35.8125 162.339844 C 28.71875 162.339844 22.964844 156.585938 22.964844 149.492188 Z M 22.964844 149.492188 " fill-opacity="1" fill-rule="nonzero"/></g><g clip-path="url(#c624ab7b93)"><g clip-path="url(#61fbff1f39)"><g transform="matrix(1, 0, 0, 1, 16, 132)"><g clip-path="url(#24ffbf48cb)"><g clip-path="url(#b9f01a1a85)"><g clip-path="url(#4f462e919b)"><path fill="#ffffff" d="M 0.851562 0.332031 L 36.1875 0.332031 L 36.1875 35.667969 L 0.851562 35.667969 Z M 0.851562 0.332031 " fill-opacity="1" fill-rule="nonzero"/></g></g></g></g></g></g><g clip-path="url(#4a7ea803c6)"><g clip-path="url(#f0c9eede22)"><path stroke-linecap="butt" transform="matrix(0.75, 0, 0, 0.75, 16.852947, 132.333476)" fill="none" stroke-linejoin="miter" d="M 23.555447 -0.00192686 C 10.545029 -0.00192686 -0.00184665 10.544949 -0.00184665 23.555367 C -0.00184665 36.565784 10.545029 47.107452 23.555447 47.107452 C 36.565865 47.107452 47.107532 36.565784 47.107532 23.555367 C 47.107532 10.544949 36.565865 -0.00192686 23.555447 -0.00192686 Z M 23.555447 -0.00192686 " stroke="#000000" stroke-width="8" stroke-opacity="1" stroke-miterlimit="4"/></g></g></svg>
+            </span>
+            <span class="">{{ section.settings.black_month_offer_text }}</span>
+            </div>
+            </div>
+            {% endif %}
+
+            <div class="section--main-products-wrapper" id="product-selection">
               <div class="main-product-heading-area">
                 <span class="main-p-heading">{{ section.settings.main_product_heading }}</span>
                 <span class="main-p-subheading">{{ section.settings.main_product_subheading }}</span>
@@ -317,6 +613,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     class="single_tab_pack active"
                   >
                     {{ section.settings.variant_pack_1 }}
+                    {% if section.settings.subvariant_pack_1 != blank %}
+                    <br>
+                    <span class="variant-custom-info">{{section.settings.subvariant_pack_1}}</span>
+                    {% endif %}
                   </li>
                   <li
                     data-pack="{{section.settings.set_pack_2}}"
@@ -326,6 +626,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     class="single_tab_pack"
                   >
                     {{ section.settings.variant_pack_2 }}
+                                 {% if section.settings.subvariant_pack_2 != blank %}
+                    <br>
+                    <span class="variant-custom-info">{{section.settings.subvariant_pack_2}}</span>
+                    {% endif %}
                   </li>
                   <li
                     data-pack="{{section.settings.set_pack_3}}"
@@ -335,6 +639,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     class="single_tab_pack"
                   >
                     {{ section.settings.variant_pack_3 }}
+                        {% if section.settings.subvariant_pack_3 != blank %}
+                    <br>
+                    <span class="variant-custom-info">{{section.settings.subvariant_pack_3}}</span>
+                    {% endif %}
                   </li>
                 </ul>
               </div>
@@ -551,31 +859,52 @@ document.addEventListener('DOMContentLoaded', function () {
                       <span class="price" aria-live="polite">{{ v.price | money }}</span>
                     </span>
                   </button>
+                  {% if section.settings.icon_img_tick != blank and section.settings.bottom_atc_button_text %}
+                  <div class="bottom-content-atc">
+                  {% if section.settings.icon_img_tick != blank %}
+                  {{ section.settings.icon_img_tick | img_url:'master' | img_tag }}
+                  {% endif %}
+                  {% if section.settings.bottom_atc_button_text != blank %}
+                  {{ section.settings.bottom_atc_button_text }}
+                  {% endif %}  
+                  </div>
+                  {% endif %}  
                 </div>
               {% endif %}
+
+
+                            {% if section.settings.payment-img-bottom != blank %}
+                <div class="payment-img-bottom">
+                  {{ section.settings.payment-img-bottom | img_url:'master' | img_tag }}
+                </div>
+              {% endif %} 
+
               {% assign btnbelow_text_1 = section.settings.btnbelow_text_1 %}
               {% assign btnbelow_text_2 = section.settings.btnbelow_text_2 %}
-              {% if btnbelow_text_1 != blank or btnbelow_text_2 != blank %}
-                <div class="btnbelow_text-wrapper">
-                  {% if btnbelow_text_1 != blank %}
-                    <div class="btnbelow_text-inner btnbelow_text_1">
-                      <span class="btnbelow_text">
-                        {{ section.settings.btnbelow_svg_1 }}
-                        {{ btnbelow_text_1 }}
-                      </span>
-                    </div>
-                  {% endif %}
-                  <span class="block-divider-element"></span>
-                  {% if btnbelow_text_2 != blank %}
-                    <div class="btnbelow_text-inner btnbelow_text_2">
-                      <span class="btnbelow_text">
-                        {{ section.settings.btnbelow_svg_2 }}
-                        {{ btnbelow_text_2 }}
-                      </span>
-                    </div>
-                  {% endif %}
-                </div>
+              {% if section.settings.showhide_text_block %}
+                {% if btnbelow_text_1 != blank or btnbelow_text_2 != blank %}
+                  <div class="btnbelow_text-wrapper">
+                    {% if btnbelow_text_1 != blank %}
+                      <div class="btnbelow_text-inner btnbelow_text_1">
+                        <span class="btnbelow_text">
+                          {{ section.settings.btnbelow_svg_1 }}
+                          {{ btnbelow_text_1 }}
+                        </span>
+                      </div>
+                    {% endif %}
+                    <span class="block-divider-element"></span>
+                    {% if btnbelow_text_2 != blank %}
+                      <div class="btnbelow_text-inner btnbelow_text_2">
+                        <span class="btnbelow_text">
+                          {{ section.settings.btnbelow_svg_2 }}
+                          {{ btnbelow_text_2 }}
+                        </span>
+                      </div>
+                    {% endif %}
+                  </div>
+                {% endif %}
               {% endif %}
+
             </div>
           </div>
           <div class="section--accordian-blocks">
@@ -614,6 +943,117 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 </section>
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var sectionEl = document.getElementById('section-{{ section.id }}');
+  if (!sectionEl) return;
+
+  // Jouw bundel-knop
+  var atcBtn = sectionEl.querySelector('#bundle_atc_reg');
+  if (!atcBtn) return;
+
+  atcBtn.addEventListener('click', function (e) {
+    // 👉 We nemen de klik over, zodat er geen andere handlers (drawer etc.) meer meelopen
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    // 1) Lees gekozen device (Option1) en pack (Option2)
+    var activeDevice = sectionEl.querySelector('.main-single-product.active');
+    var activePack   = sectionEl.querySelector('.single_tab_pack.active');
+
+    if (!activeDevice || !activePack) {
+      console.warn('Geen device of pack geselecteerd');
+      return;
+    }
+
+    var option1Handle = activeDevice.getAttribute('data-option1'); // bv. prominet → handleized
+    var option2Handle = activePack.getAttribute('data-option2');   // bv. 3-pack → handleized
+
+    // 2) Zoek de juiste variant in allvariants (die je bovenin al opbouwt)
+    if (!window.allvariants || !Array.isArray(window.allvariants)) {
+      console.error('allvariants niet beschikbaar');
+      return;
+    }
+
+    var matchingVariant = null;
+    for (var i = 0; i < allvariants.length; i++) {
+      var v = allvariants[i];
+      if (v.option1 === option1Handle && v.option2 === option2Handle) {
+        matchingVariant = v;
+        break;
+      }
+    }
+
+    if (!matchingVariant) {
+      console.error('Geen variant gevonden voor', option1Handle, option2Handle);
+      return;
+    }
+
+    // 3) FormData opbouwen voor /cart/add.js
+    var formData = new FormData();
+    formData.append('id', matchingVariant.variantid);
+    formData.append('quantity', '1');
+
+    // (optioneel) smaken meesturen als line item properties
+    var flavourEls = sectionEl.querySelectorAll('.single-flavor_product');
+    var idx = 1;
+    flavourEls.forEach(function (el) {
+      var qty = parseInt(el.getAttribute('data-qty') || '0', 10);
+      if (qty > 0) {
+        var title = el.getAttribute('data-title') || '';
+        formData.append('properties[Flavor ' + idx + ']', title + ' x' + qty);
+        idx++;
+      }
+    });
+
+    // 4) Eerst cart legen → dan bundel toevoegen → dan direct naar checkout
+    fetch('/cart/clear.js', {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json'
+      }
+    })
+    .then(function (res) {
+      // Clear mag zelfs een beetje "failen" zonder ramp, maar we loggen het
+      if (!res.ok) {
+        console.warn('Cart clear niet helemaal gelukt, ga toch door met add.');
+      }
+      return fetch('/cart/add.js', {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+    })
+    .then(function (res) {
+      if (!res.ok) throw new Error('Add to cart failed');
+      return res.json();
+    })
+    .then(function () {
+      window.location.href = '/checkout';
+    })
+    .catch(function (err) {
+      console.error(err);
+      // Fallback: als er iets misgaat, alsnog naar checkout (cart is dan in elk geval niet voller geworden door onze add)
+      window.location.href = '/checkout';
+    });
+  });
+});
+</script>
+
+
+<script>
+  // Fix: als je via de back-button terugkomt vanuit checkout,
+  // en de browser een oude (gecachete) versie toont, forceer dan een refresh
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) {
+      window.location.reload();
+    }
+  });
+</script>
+
+
 {% schema %}
 {
   "name": "Featured Bundle",
@@ -625,6 +1065,82 @@ document.addEventListener('DOMContentLoaded', function () {
       "info": "Choose product to call product images"
     },
     {
+    "type":"header",
+    "content":"Lowest Price Note"
+    },
+    {
+    "id":"enable_lowest_price",
+    "type":"checkbox",
+    "default":true,
+    "label":"Enable Badge"
+    },
+    {
+    "type": "textarea",
+    "id": "lowest_price_text",
+    "label": "Lowest Price Text",
+    "default": "Najniższa cena z ostatnich 30 dni przed obniżką: [compare_price]"
+    },
+    {
+      "type": "range",
+      "id": "lowest_price_font",
+      "label": "Text font size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type":"header",
+      "content":"Black Friday Badge"
+    },
+    {
+      "id":"enable_black_badge",
+      "type":"checkbox",
+      "default":true,
+      "label":"Enable Badge"
+    },
+    {
+      "type": "text",
+      "id": "black_badge_text",
+      "label": "Badge Text",
+      "default": "Black Friday"
+    },
+    {
+  "type": "color",
+  "id": "badge_bg_color",
+  "label": "Badge background color",
+  "default": "#000000"
+},
+{
+  "type": "color",
+  "id": "badge_text_color",
+  "label": "Badge text color",
+  "default": "#ffffff"
+},
+{
+  "type": "range",
+  "id": "badge_font_size",
+  "label": "Badge font size",
+  "min": 10,
+  "max": 60,
+  "step": 1,
+  "unit": "px",
+  "default": 12
+},
+{
+  "type": "select",
+  "id": "badge_font_weight",
+  "label": "Badge font weight",
+  "options": [
+    { "value": "400", "label": "Normal" },
+    { "value": "500", "label": "Medium" },
+    { "value": "600", "label": "Semi bold" },
+    { "value": "700", "label": "Bold" }
+  ],
+  "default": "600"
+},
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",
@@ -635,6 +1151,16 @@ document.addEventListener('DOMContentLoaded', function () {
       "id": "subheading",
       "label": "Sub Heading",
       "default": "Choose your device, pick your flavours and start your journey today."
+    },
+    {
+    "type":"header",
+    "content":"Black Month Offer"
+    },
+    {
+      "type":"text",
+      "id":"black_month_offer_text",
+      "label":"Offer Text",
+      "default":"Limitiertes Black Month Angebot"
     },
     {
       "type": "header",
@@ -651,6 +1177,46 @@ document.addEventListener('DOMContentLoaded', function () {
       "id": "main_product_subheading",
       "label": "Sub Heading",
       "default": "Sleek, reusable, and made for everyday use"
+    },
+    {
+      "type": "range",
+      "id": "main_heading_font_size_desktop",
+      "label": "Heading font size (desktop)",
+      "min": 12,
+      "max": 72,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "main_heading_font_size_mobile",
+      "label": "Heading font size (mobile)",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "main_subheading_font_size_desktop",
+      "label": "Subheading font size (desktop)",
+      "min": 10,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "main_subheading_font_size_mobile",
+      "label": "Subheading font size (mobile)",
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 14
     },
     {
       "type": "header",
@@ -782,6 +1348,46 @@ document.addEventListener('DOMContentLoaded', function () {
       "default": "🔥 Sorted on popularity"
     },
     {
+      "type": "range",
+      "id": "flavours_heading_font_size_mobile",
+      "label": "Flavours heading font size (mobile)",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "flavours_heading_font_size_desktop",
+      "label": "Flavours heading font size (desktop)",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "flavours_subheading_font_size_mobile",
+      "label": "Flavours subheading font size (mobile)",
+      "min": 8,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "flavours_subheading_font_size_desktop",
+      "label": "Flavours subheading font size (desktop)",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
       "type": "header",
       "content": "Option 2 Values (for Packs)"
     },
@@ -791,6 +1397,12 @@ document.addEventListener('DOMContentLoaded', function () {
       "label": "Variant Name 1",
       "default": "3 Pack",
       "info": "This should match with Option 2 (Value 1) in original product"
+    },
+    {
+      "type": "text",
+      "id": "subvariant_pack_1",
+      "label": "SubVariant Name 1",
+      "default": "Zaps na 30+ dni"
     },
     {
       "type": "range",
@@ -809,6 +1421,12 @@ document.addEventListener('DOMContentLoaded', function () {
       "info": "This should match with Option 2 (Value 2) in original product"
     },
     {
+      "type": "text",
+      "id": "subvariant_pack_2",
+      "label": "SubVariant Name 2",
+      "default": "Zaps na 60+ dni"
+    },
+    {
       "type": "range",
       "id": "set_pack_2",
       "min": 1,
@@ -823,6 +1441,12 @@ document.addEventListener('DOMContentLoaded', function () {
       "label": "Variant Name 3",
       "default": "Complete Pack",
       "info": "This should match with Option 2 (Value 3) in original product"
+    },
+    {
+      "type": "text",
+      "id": "subvariant_pack_3",
+      "label": "SubVariant Name 3",
+      "default": "Zaps na 100+ dni"
     },
     {
       "type": "range",
@@ -905,14 +1529,45 @@ document.addEventListener('DOMContentLoaded', function () {
       "default": true
     },
     {
+      "type":"image_picker",
+      "id":"icon_img_tick",
+      "label":"Tick Icon"
+    },
+    {
+      "type": "richtext",
+      "id": "bottom_atc_button_text",
+      "label": "Bottom ATC Button Text",
+    },
+    {
+      "type": "range",
+      "id": "bottom_atc_button_text_size",
+      "label": "Bottom ATC Button size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
       "type": "text",
       "id": "atc_button_text",
       "label": "ATC Button Text",
       "default": "Add to cart"
     },
     {
+      "type":"image_picker",
+      "id":"payment-img-bottom",
+      "label":"Payment Icon Image"
+    },
+    {
       "type": "header",
       "content": "Text Below Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "showhide_text_block",
+      "label": "Show/Hide text block",
+      "default": true
     },
     {
       "type": "textarea",
@@ -1090,8 +1745,52 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       ]
     },
-
-
+    {
+      "type":"new-icon-with-text",
+      "name":"New Icon With Text",
+      "settings":[
+        {
+          "type":"image_picker",
+          "id":"icon_img_1",
+          "label":"Image 1"
+        },
+        {
+          "type":"text",
+          "id":"icon_content_1",
+          "label":"Content 1"
+        },
+        {
+          "type":"image_picker",
+          "id":"icon_img_2",
+          "label":"Image 2"
+        },
+        {
+          "type":"text",
+          "id":"icon_content_2",
+          "label":"Content 2"
+        },
+        {
+          "type":"image_picker",
+          "id":"icon_img_3",
+          "label":"Image 3"
+        },
+        {
+          "type":"text",
+          "id":"icon_content_3",
+          "label":"Content 3"
+        },
+        {
+          "type": "range",
+          "id": "text_font_size",
+          "label": "Text font size",
+          "min": 12,
+          "max": 72,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        }
+      ]
+    },
     {
     
       "type": "info_block",
@@ -1334,3 +2033,134 @@ document.addEventListener('DOMContentLoaded', function () {
   ]
 }
 {% endschema %}
+{% unless template contains 'index' %}
+<style>
+.sticky-atc-container {
+    transition: 0.5s all;
+    display: block !important;
+    opacity: 1;
+}
+.sticky-atc-container:not([style*="none"]) {
+    bottom: 0 !important;
+}
+.sticky-atc-container[style*="none"] {
+    bottom: -100% !important;
+    opacity: 0;
+}
+.sticky-atc-container .bundle-atc-wrapper {
+    margin: 0;
+}  
+.sticky-atc-container {
+    transition: 0.5s all;
+    display: block !important;
+    opacity: 1;
+    position: fixed;
+    pointer-events: none;
+}
+
+.sticky-atc-container .sticky-atc-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0 16px;
+    pointer-events: auto;
+    z-index: 20;
+    display: block !important;
+}
+.sticky-atc-container {
+    {% comment %} width:400px !Important {% endcomment %}
+}
+@media(min-width:1200px){
+.sticky-atc-container:not([style*="none"]) {
+    right:unset !important;
+    left:50%;
+    transform: translate(-50%, -50%);
+    bottom: -50px !important;
+}
+}
+.sticky-atc-container {
+    width: 100% !important;
+    padding: 0 !important;
+}
+</style>
+<div class="sticky-atc-container">
+  <div class="sticky-atc-overlay"></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const mainAtcWrapper = document.querySelector('.bundle-atc-wrapper');
+  const aboveButton = document.querySelector('.flavour-products-see-more');
+  const bundleNeedMore = document.querySelector('#bundle-needmore');
+  const screenWidth = window.innerWidth;
+  const isMobileView = screenWidth < 600;
+
+  if (!mainAtcWrapper || !bundleNeedMore) return;
+
+  // Create Sticky Container
+  const stickyContainer = document.querySelector('.sticky-atc-container');
+  stickyContainer.style.position = "fixed";
+  stickyContainer.style.bottom = isMobileView ? "0" : "20px";
+  stickyContainer.style.right = isMobileView ? "0" : 0 + "px";
+  stickyContainer.style.width = isMobileView ? "100vw" : 443 + "px";
+  stickyContainer.style.borderRadius = isMobileView ? "0" : "6px";
+  stickyContainer.style.backgroundColor = "transparent";
+  stickyContainer.style.padding = "0 16px";
+  stickyContainer.style.display = "none";
+  stickyContainer.style.zIndex = 10;
+
+  document.body.appendChild(stickyContainer);
+
+  // Keep a placeholder so the layout does not jump
+  const placeholder = document.createElement("div");
+  placeholder.style.height = mainAtcWrapper.offsetHeight + "px";
+  placeholder.style.display = "none";
+  mainAtcWrapper.after(placeholder);
+
+  // Observe original ATC visibility
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      setTimeout(function() {
+        if (entry.isIntersecting) {
+          // Original visible → Move ATC back
+          stickyContainer.style.display = "none";
+          placeholder.style.display = "none";
+
+          if (stickyContainer.contains(mainAtcWrapper)) {
+            bundleNeedMore.after(mainAtcWrapper);
+          }
+
+        } else {
+          // Original NOT visible → Move ATC into sticky bar
+          stickyContainer.style.display = "block";
+          placeholder.style.display = "block";
+
+          if (!stickyContainer.contains(mainAtcWrapper)) {
+            stickyContainer.appendChild(mainAtcWrapper);
+          }
+        }
+      }, 100);
+    });
+  }, { threshold: 0 });
+
+  observer.observe(aboveButton);
+
+  document.querySelector('.sticky-atc-overlay').addEventListener('click', function (e) {
+    e.preventDefault();
+
+    const target = document.querySelector('.section--main-products-container');
+    if (!target) return;
+
+    const rect = target.getBoundingClientRect();
+    const offset = 120; // adjust for sticky header height
+    const scrollToY = window.scrollY + rect.top - offset;
+
+    window.scrollTo({
+      top: scrollToY,
+      behavior: 'smooth'
+    });
+  });
+
+});
+</script>
+{% endunless %}

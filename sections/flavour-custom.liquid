@@ -1,4 +1,4 @@
-<div class="flavour-section-cstm" style="padding-top:{{ section.settings.section_padding_top }}px; padding-bottom:{{ section.settings.section_padding_bottom }}px;">
+<div class="flavour-section-cstm" id="flavour-custom" style="padding-top:{{ section.settings.section_padding_top }}px; padding-bottom:{{ section.settings.section_padding_bottom }}px;">
     <div class="flavour-section-wrapper">
         {% if section.settings.heading != blank %}
             <div class="flavour-section-heading">
@@ -12,7 +12,7 @@
                     <div id="flavour--{{ block.id }}" class="flavour-blocks" style="{% if block.settings.bg--color-block != blank %}background-color:{{ block.settings.bg--color-block }}"{% endif %}>
                       {% if product_block != blank %}
                         <div class="image-flavour">
-                          {{ product_block.featured_image | img_url:'master' | img_tag }}
+                          {{ product_block.featured_image | img_url:'master' | img_tag  | replace: '<img s', '<img  s' }}
                         </div>
                       {% elsif block.settings.cstm-img != blank %}
                         <div class="image-flavour">
@@ -113,6 +113,7 @@ $(document).on("click", "a.flavour--button.flavour-prod-atc", function (e) {
     success: function (resp) {
       cartselector.classList.remove("is-empty");
       cartselector.renderContents(resp);
+      document.dispatchEvent(new Event('instant:add-to-cart', { bubbles: true }));
     },
     error: function (xhr, status, error) {
       console.error("Error adding to cart:", error);
@@ -185,7 +186,7 @@ $(document).on('shopify:section:load', function(){
     #flavour--{{ block.id }}.flavour-blocks .image-flavour::before {
         opacity: 0;
         transition: opacity 0.5s ease-in-out;
-        background-image: url('{{ block.settings.cstm--background-img | img_url: 'master' }}');
+        background-image: url('{{ block.settings.cstm--background-img | img_url: 'master' }}') !important;
         background-position:center;
     }
     #flavour--{{ block.id }}.flavour-blocks.slick-slide.slick-current.slick-active.slick-center .image-flavour::before {
@@ -332,7 +333,44 @@ $(document).on('shopify:section:load', function(){
     width: 15px;
 }
 }
-
+@media only screen and (min-width:1024px){
+html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks {
+  min-width: calc(100% / 3.677) !important;
+}
+html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks:nth-child(n+6) {
+  display: none !important;
+}
+html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks:nth-child(3){
+  transform: scale(1) !important;
+}
+html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks:nth-child(2) .flavor-modal__ratings {
+  display: grid !important;
+}
+html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks:nth-child(2) a.flavour--button.flavour-prod-atc {
+  height: auto !important;
+  padding: 15px 45px !important;
+}}
+html:not(.scld) .flavour-section-cstm .flavour-section-wrapper .flavour-block-wrapper .flavour-block--inner:not(.slick-initialized) {
+    align-items: center;
+}
+@media only screen and (max-width:1023px){
+  html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks {
+    min-width: 33% !important;
+  }
+  html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks:nth-child(n+4) {
+    display: none !important;
+  }
+  html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks:nth-child(2){
+    transform: scale(1) !important;
+  }
+  html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks:nth-child(2) .flavor-modal__ratings {
+    display: grid !important;
+  }
+  html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks:nth-child(2) a.flavour--button.flavour-prod-atc {
+    height: auto !important;
+    padding: 15px 45px !important;
+  }
+}
 @media only screen and (max-width:768px){
   .flavour-section-cstm .flavour-section-wrapper .flavour-block-wrapper .flavour-block--inner .flavour-blocks {
     padding: 20px 16px;
@@ -347,7 +385,23 @@ $(document).on('shopify:section:load', function(){
 .flavour-section-cstm .flavour-section-wrapper .flavour-block-wrapper .flavour-block--inner .flavour-blocks .flavour-block-content .block-title-flavour p{
   font-size:25px;
 }
-
+  html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks {
+      min-width: calc(100% - 96px) !important;
+      margin: 0px 48px;
+  }
+  html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks:nth-child(n+2) {
+      display: none !important;
+  }
+  html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks:first-child{
+      transform: scale(1) !important;
+  }
+  html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks:first-child .flavor-modal__ratings {
+      display: grid !important;
+  }
+  html:not(.scld) .flavour-block--inner:not(.slick-initialized) .flavour-blocks:first-child a.flavour--button.flavour-prod-atc {
+      height: auto !important;
+      padding: 15px 45px !important;
+  }
 }
 
 @media only screen and (max-width:420px){

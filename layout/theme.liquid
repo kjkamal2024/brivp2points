@@ -1,7 +1,12 @@
 {% capture lazyloadcss %}
 <!doctype html>  
 <html class="js" lang="{{ request.locale.iso_code }}">
-  <head>
+<head>
+  {% if template contains 'product' and product and product.handle == 'starter-pack' %}
+    <script>
+      window.location.href = '/pages/zestaw-startowy';
+    </script>
+  {% endif %}
   {% render 'head-content' %}
     <style>
       @font-face {
@@ -11,7 +16,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="">
+    <meta name="theme-color" content="#ffefe7">
     <link rel="canonical" href="{{ canonical_url }}">
 
     {%- if settings.favicon != blank -%}
@@ -54,7 +59,7 @@
       {{ content_for_header }}
     {%- else -%}
       {% capture content_for_header2 %}{{ content_for_header }}{% endcapture %}
-      {{ content_for_header2 | replace: ' async="async" ', ' type="load" ' | replace: ' defer="defer" ', ' type="load" ' | replace: " src=", " d-src="| replace: "DOMContentLoaded", "xDOMContentLoaded" | replace: "window.addEventListener('load', asyncLoad, false);", "window.addEventListener('xDOMContentLoaded', asyncLoad, false);" | replace: "addEventListener('load', prefetchAssets);", "addEventListener('xDOMContentLoaded', prefetchAssets);" | replace: "type='text/javascript' async=''", "type='load' " | replace: 'type="module" d-', 'dxt="module" type="load" d-' | replace: 'async dxt="module" type="load"', 'dxt="module"' | replace: '<script type="module">', '<script dxt="module" type="load">'| replace: "type='text/javascript' defer='defer' d-src", "type='load' d-src" | replace: '<script>' , '<script type="load">' | replace: 'type="load" d-src="https://shop.app/checkouts/internal/preloads.js', 'type="lload" d-src="https://shop.app/checkouts/internal/preloads.js' | replace: '<script type="load">var Shopify', '<script>var Shopify' }}
+      {{ content_for_header2 | replace: ' async="async" ', ' type="load" ' | replace: ' defer="defer" ', ' type="load" ' | replace: " src=", " d-src="| replace: "DOMContentLoaded", "xDOMContentLoaded" | replace: "window.addEventListener('load', asyncLoad, false);", "window.addEventListener('xDOMContentLoaded', asyncLoad, false);" | replace: "addEventListener('load', prefetchAssets);", "addEventListener('xDOMContentLoaded', prefetchAssets);" | replace: "type='text/javascript' async=''", "type='load' " | replace: 'type="module" d-', 'dxt="module" type="load" d-' | replace: 'async dxt="module" type="load"', 'dxt="module"' | replace: '<script type="module">', '<script dxt="module" type="load">'| replace: "type='text/javascript' defer='defer' d-src", "type='load' d-src" | replace: '<script>' , '<script type="load">' | replace: 'type="load" d-src="https://shop.app/checkouts/internal/preloads.js', 'type="lload" d-src="https://shop.app/checkouts/internal/preloads.js' | replace: '<script type="load">var Shopify', '<script>var Shopify' | replace: '<script type="load">!function(o)', '<script>!function(o)' }}
       <script>var trekkie=[];trekkie.integrations=!0;window.BOOMR={},window.BOOMR.version=true;</script>
     {%- endif -%}
 
@@ -63,13 +68,17 @@
       assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
       assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
     %}
-
-    {% style %}
+    {% capture get_code %}
+    <style>
       {{ settings.type_body_font | font_face: font_display: 'swap' }}
       {{ body_font_bold | font_face: font_display: 'swap' }}
       {{ body_font_italic | font_face: font_display: 'swap' }}
       {{ body_font_bold_italic | font_face: font_display: 'swap' }}
       {{ settings.type_header_font | font_face: font_display: 'swap' }}
+    </style>  
+    {%endcapture%}
+    <script>if (!window.mainopt) {document.write({{ get_code | json }});}document.close();</script>
+    {% style %}
 
       {% for scheme in settings.color_schemes -%}
         {% assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id %}
@@ -271,7 +280,7 @@
         }
       }
     {% endstyle %}
-    {% if template contains "index" %}
+    {% comment %} {% if template contains "index" %}
         {% render "index-css" %}
     {% elsif template contains "collection" %}
         {% if template contains "list-collection" %}
@@ -287,7 +296,7 @@
         {% else %}
           {% render "product-css" %}
         {% endif %}
-    {% endif %}
+    {% endif %} {% endcomment %}
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {% capture get_code %}
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
@@ -304,7 +313,7 @@
     {%- endif -%}
     {{ 'featured-bundle.css' | asset_url | stylesheet_tag }}
 
-    {%- unless settings.type_body_font.system? -%}
+    {% comment %} {%- unless settings.type_body_font.system? -%}
       {% comment %}theme-check-disable AssetPreload{% endcomment %}
       <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
       {% comment %}theme-check-enable AssetPreload{% endcomment %}
@@ -313,7 +322,7 @@
       {% comment %}theme-check-disable AssetPreload{% endcomment %}
       <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
       {% comment %}theme-check-enable AssetPreload{% endcomment %}
-    {%- endunless -%}
+    {%- endunless -%} {% endcomment %}
 
     {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
       {{ 'component-localization-form.css' | asset_url | stylesheet_tag: preload: true }}
@@ -444,6 +453,9 @@
           .then((cart) => {
             document.querySelector("cart-drawer").renderContents(cart);
             document.querySelector("cart-drawer.drawer").classList.remove("is-empty");
+            console.log('raja');
+            const cartCountElinstant = document.querySelector('[data-instant-dynamic-content-source="CART_COUNT"]');
+            if (cartCountElinstant) cartCountElinstant.innerText = JSON.stringify(cart.item_count, null, 2);
           });
       });
 
@@ -542,4 +554,4 @@
     {% render 'foot-content' %}
   </body>
 </html>
-{% endcapture %}{% if template contains 'index' or page.handle == 'zestaw-startowy' or template contains 'collection' or template contains 'product' %}{{ lazyloadcss | replace: '<link href', '<link d-href' | replace: 'rel="stylesheet" href=', 'rel="stylesheet" d-href=' | replace: 'preload="metadata"', 'preload="none" lazyvideo' | replace: ' autoplay', ' lazyvideo preload="none"' | replace: '<img src="https', '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="https' | replace: '<img src="//', '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="//' | replace: ' src="https://cdn.instant.s', ' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="https://cdn.instant.s' | replace: ' srcSet="', ' data-li="st" dt="' | replace: ' srcset="', ' data-li="st" dt="' }}{% else %}{{ lazyloadcss | replace: 'preload="metadata"', 'preload="none" lazyvideo' | replace: ' autoplay', ' lazyvideo preload="none"' | replace: '<img src="https', '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="https' | replace: '<img src="//', '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="//' | replace: ' src="https://cdn.instant.s', ' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="https://cdn.instant.s' | replace: ' srcSet="', ' data-li="st" dt="' | replace: ' srcset="', ' data-li="st" dt="' }}{% endif %}
+{% endcapture %}{% if template contains 'index' or page.handle == 'zestaw-startowy' or template contains 'collection' or template contains 'product' %}{{ lazyloadcss | replace: 'preload="metadata"', 'preload="none" lazyvideo' | replace: ' autoplay', ' lazyvideo preload="none"' | replace: '<img src="https', '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="https' | replace: '<img src="//', '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="//' | replace: ' src="https://cdn.instant.s', ' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="https://cdn.instant.s' | replace: ' srcSet="', ' data-li="st" dt="' | replace: ' srcset="', ' data-li="st" dt="' | replace: 'dt="https://cdn.instant.so/sites/P2XNhT1gWE6dEPmy/assets/Wmkxa49EAb0C0ILW/briv-header-polish-1-zoomed-out.png', 'srcset="https://cdn.instant.so/sites/P2XNhT1gWE6dEPmy/assets/Wmkxa49EAb0C0ILW/briv-header-polish-1-zoomed-out.png' }}{% else %}{{ lazyloadcss | replace: 'preload="metadata"', 'preload="none" lazyvideo' | replace: ' autoplay', ' lazyvideo preload="none"' | replace: '<img src="https', '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="https' | replace: '<img src="//', '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="//' | replace: ' src="https://cdn.instant.s', ' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="https://cdn.instant.s' | replace: ' srcSet="', ' data-li="st" dt="' | replace: ' srcset="', ' data-li="st" dt="' }}{% endif %}
