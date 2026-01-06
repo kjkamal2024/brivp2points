@@ -1,0 +1,1336 @@
+{{ 'component-accordion.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign product = section.settings.product
+  if product == blank
+    assign show_placeholder = true
+  endif
+%}
+
+<script>
+  var allvariants = [];
+  {% for eachvariant in product.variants %}
+  var singlevariant = {};
+  singlevariant.option1 = '{{eachvariant.option1 | handleize}}';
+  singlevariant.option2 = '{{eachvariant.option2 | handleize}}';
+  singlevariant.price = '{{eachvariant.price | money}}';
+  singlevariant.compare_at_price = '{{eachvariant.compare_at_price | money}}';
+  singlevariant.variantid = '{{ eachvariant.id }}';
+  allvariants.push(singlevariant);
+  {% endfor %}
+</script>
+
+<section id="section-{{section.id}}" class="fbundle-{{ section.id }}">
+  <div class="fb-wrap page-width">
+    <div class="fbundle-wrapper">
+      <div class="fbundle-inner">
+        <div class="fbundle-left-images">
+          {% if show_placeholder %}
+            <p style="padding:1rem;background:#f7f7f7;border-radius:.5rem;">
+              Pick a product in section settings to show images.
+            </p>
+          {% else %}
+            <div class="fb-grid">
+              <div class="fb-thumbs" role="list">
+                {% for m in product.media %}
+                  <button
+                    class="fb-thumb{% if forloop.first %} is-active{% endif %}"
+                    role="listitem"
+                    type="button"
+                    aria-label="Show image {{ forloop.index }}"
+                    data-target="main-{{ section.id }}"
+                    data-media-id="media-{{ section.id }}-{{ m.id }}"
+                  >
+                    {% if m.media_type == 'image' %}
+                      {{
+                        m
+                        | image_url: width: 180
+                        | image_tag:
+                          loading: 'lazy',
+                          widths: '90,120,180',
+                          sizes: '90px',
+                          class: 'fb-thumb-img',
+                          alt: m.alt
+                        | default: product.title
+                      }}
+                    {% else %}
+                      {{
+                        m.preview_image
+                        | image_url: width: 180
+                        | image_tag:
+                          loading: 'lazy',
+                          widths: '90,120,180',
+                          sizes: '90px',
+                          class: 'fb-thumb-img',
+                          alt: m.alt
+                        | default: product.title
+                      }}
+                    {% endif %}
+                  </button>
+                {% endfor %}
+              </div>
+
+              <div class="fb-main">
+                {% for m in product.media %}
+                  <div
+                    id="media-{{ section.id }}-{{ m.id }}"
+                    class="fb-main-item{% if forloop.first %} is-active{% endif %}"
+                    aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+                  >
+                    {% case m.media_type %}
+                      {% when 'image' %}
+                        {% if forloop.first %}                          {{
+                            m
+                            | image_url: width: 1600
+                            | image_tag:
+                              loading: 'eager',
+                              fetchpriority: 'high',
+                              widths: '800,1200,1600',
+                              sizes: '(min-width: 990px) 900px, 100vw',
+                              class: 'fb-main-img',
+                              alt: m.alt
+                            | default: product.title
+                          }}
+                        {% else %}
+                          {{
+                            m
+                            | image_url: width: 1600
+                            | image_tag:
+                              loading: 'lazy',
+                              fetchpriority: 'auto',
+                              widths: '800,1200,1600',
+                              sizes: '(min-width: 990px) 900px, 100vw',
+                              class: 'fb-main-img',
+                              alt: m.alt
+                            | default: product.title
+                          }}
+                        {% endif %}
+
+{% when 'video' %}
+  {{ m | video_tag: muted: true, loop: true, playsinline: true, controls: true, class: 'fb-main-video' | replace: 'preload="metadata"', 'lazyvideo preload="none"' | replace: ' poster=', ' data-poster=' }}
+
+{% when 'external_video' %}
+  {%- capture ev -%}{{ m | external_video_tag: class: 'fb-main-video' }}{%- endcapture -%}
+  {%- if m.host == 'youtube' -%}
+    {{ ev | replace: 'feature=oembed', 'feature=oembed&autoplay=1&mute=1&playsinline=1&controls=1&loop=1&rel=0' }}
+  {%- elsif m.host == 'vimeo' -%}
+    {{ ev | replace: 'autopause=0', 'autopause=0&autoplay=1&muted=1&background=1&loop=1' }}
+  {%- else -%}
+    {{ ev }}
+  {%- endif -%}
+
+                      {% when 'model' %}
+                        {{ m | model_viewer_tag: class: 'fb-main-model' }}
+                      {% else %}
+                        {{
+                          m.preview_image
+                          | image_url: width: 1600
+                          | image_tag:
+                            loading: 'lazy',
+                            widths: '800,1200,1600',
+                            sizes: '(min-width: 990px) 900px, 100vw',
+                            class: 'fb-main-img',
+                            alt: product.title
+                        }}
+                    {% endcase %}
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        <script type="load">
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('video.fb-main-video').forEach(function (v) {
+    v.muted = true;
+    v.setAttribute('muted', '');   // helps some mobile browsers
+    v.autoplay = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.play().catch(function(){});
+  });
+});
+</script>
+
+
+        <div class="fbundle-right-content" data-default-pack-index="{{ section.settings.select_pack_onpage }}">
+          <div class="static-product-reviews-element">
+            <span class="star-image"
+              ><img loading="lazy"
+                src="https://cdn.shopify.com/s/files/1/0909/0419/9501/files/Screenshot_2025-11-10_at_20.38.43.png?v=1762821550" alt="" width="95" height="17"></span>
+<a href="https://briv.pl/pages/zestaw-startowy#reviews" class="rating-text" style="text-decoration: underline; font-size: 12px; color: inherit;">
+  4,6/5 na podstawie 1000+ opinii
+</a>
+          </div>
+          <div class="section--heading-wrapper">
+            <h1>
+              {% if section.settings.heading != blank %}
+                {{ section.settings.heading }}
+              {% else %}
+                {{ product.title }}
+              {% endif %}
+            </h1>
+          </div>
+          <div class="section--main-price">
+            {% if product and product.selected_or_first_available_variant %}
+              {% assign v = product.selected_or_first_available_variant %}
+              <span class="price price--sale" aria-live="polite">{{ v.price | money }}</span>
+              <span
+                class="price price--compare {% if v.compare_at_price <= v.price %}hidden{% endif %}"
+                aria-live="polite"
+              >
+                {{- v.compare_at_price | money -}}
+              </span>
+            {% endif %}
+          </div>
+          
+
+
+
+
+
+
+ {% assign info_blocks = section.blocks | where: "type", "info_block" %}
+{% if info_blocks.size > 0 %}
+  <div class="info-blocks">
+    {% for block in info_blocks %}
+      {% if block.settings.icon != blank %}
+        <div class="info-block{% unless forloop.last %} bordered{% endunless %}">
+          <div class="icon">
+            <img loading="lazy" src="{{ block.settings.icon | image_url: width: 40 }}" alt="icon" width="20" height="20">
+          </div>
+          {% if block.settings.text != blank %}
+            <span class="text">{{ block.settings.text }}</span>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}
+
+
+
+          <div class="section--subheading-wrapper">
+            {% if section.settings.subheading != blank %}
+              {{ section.settings.subheading }}
+            {% endif %}
+          </div>
+          <div class="section--main-products-container">
+            <div class="section--main-products-wrapper">
+              <div class="main-product-heading-area">
+                <span class="main-p-heading">{{ section.settings.main_product_heading }}</span>
+                <span class="main-p-subheading">{{ section.settings.main_product_subheading }}</span>
+              </div>
+
+              <div class="main-product-list">
+                {% for i in (1..3) %}
+                  {% assign main_product_heading_key = 'main_product_' | append: i | append: '_heading' %}
+                  {% assign main_product_heading_value = section.settings[main_product_heading_key] %}
+
+                  {% assign main_product_subheading_key = 'main_product_' | append: i | append: '_subheading' %}
+                  {% assign main_product_subheading_value = section.settings[main_product_subheading_key] %}
+
+                  {% assign main_product_image_key = 'main_product_' | append: i | append: '_image' %}
+                  {% assign main_product_image_value = section.settings[main_product_image_key] %}
+
+                  {% assign main_product_btntext_key = 'main_product_' | append: i | append: '_btntext' %}
+                  {% assign main_product_btntext_value = section.settings[main_product_btntext_key] %}
+
+                  {% assign main_product_btntext_selected_key = 'main_product_'
+                    | append: i
+                    | append: '_btntext_selected'
+                  %}
+                  {% assign main_product_btntext_selected_value = section.settings[main_product_btntext_selected_key] %}
+
+                  <div
+                    data-option1="{{ main_product_heading_value | handleize }}"
+                    class="main-single-product {% if forloop.first %}active{% endif %}"
+                  >
+                    {% if forloop.last %}
+                      {% if section.settings.save_percentage_badge_image != blank
+                        or section.settings.save_percentage_text != blank
+                      %}
+                        <div class="save-percentage-badge-element">
+                          {% if section.settings.save_percentage_badge_image != blank %}
+                            <div class="save-percentage-badge-inner">
+                              <img loading="lazy"
+                                src="{{ section.settings.save_percentage_badge_image | img_url: 'master' }}"
+                                alt="{{ section.settings.save_percentage_badge_image.alt }}"
+                              >
+                              {% if section.settings.save_percentage_text != blank %}
+                                <span class="save-percentage-text-element">
+                                  {{- section.settings.save_percentage_text -}}
+                                </span>
+                              {% endif %}
+                            </div>
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                    {% endif %}
+                    <div class="main-single-product-inner">
+                      <div class="main-product-featured-image">
+                        {% if main_product_image_value != blank %}
+                          {{ main_product_image_value | img_url: 'master' | img_tag }}
+                        {% endif %}
+                      </div>
+                      <div class="main-product-featured-heading">
+                        {% if main_product_heading_value != blank %}
+                          {{ main_product_heading_value }}
+                        {% endif %}
+                      </div>
+                      {% if main_product_subheading_value != blank %}
+                        <div class="main-product-featured-subheading">
+                          {{ main_product_subheading_value }}
+                        </div>
+                      {% endif %}
+                      {% if main_product_btntext_value != blank %}
+                        <button
+                          data-original_btn_text="{{main_product_btntext_value }}"
+                          data-selected_btn_text="{{main_product_btntext_selected_value }}"
+                          class="main_product_btn"
+                        >
+                          {{ main_product_btntext_value }}
+                        </button>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          <div class="section--flavour-products-container">
+            <div class="section--flavour-products-wrapper">
+              <div class="flavour-products-heading-area">
+                <span class="flavours_heading">{{ section.settings.flavours_heading }}</span>
+                <span class="flavours_subheading"
+                  >🔥 <span class="flavours_subheading-text">{{ section.settings.flavours_subheading }}</span></span
+                >
+              </div>
+              <div class="flavour-products-packs">
+                <ul>
+                  <li
+                    data-pack="{{section.settings.set_pack_1}}"
+                    data-option2="{{section.settings.variant_pack_1 | handleize}}"
+                    role="button"
+                    tabindex="0"
+                    class="single_tab_pack active"
+                  >
+                    {{ section.settings.variant_pack_1 }}
+                  </li>
+                  <li
+                    data-pack="{{section.settings.set_pack_2}}"
+                    data-option2="{{section.settings.variant_pack_2 | handleize}}"
+                    role="button"
+                    tabindex="0"
+                    class="single_tab_pack"
+                  >
+                    {{ section.settings.variant_pack_2 }}
+                  </li>
+                  <li
+                    data-pack="{{section.settings.set_pack_3}}"
+                    data-option2="{{section.settings.variant_pack_3 | handleize}}"
+                    role="button"
+                    tabindex="0"
+                    class="single_tab_pack"
+                  >
+                    {{ section.settings.variant_pack_3 }}
+                  </li>
+                </ul>
+              </div>
+              <div class="flavour-products-list" id="flavour-list">
+                {% for block in section.blocks %}
+                  {% if block.type == 'flavor_product' %}
+                    {% assign flavor_name = block.settings.flavor_name %}
+                    {% assign flavor_image = block.settings.flavor_image %}
+                    {% if flavor_name != blank and flavor_image != blank %}
+                      <div
+                        data-block_id="{{block.id}}"
+                        class="single-flavor_product"
+                        data-title="{{ flavor_name | escape }}"
+                        data-qty="0"
+                      >
+                        <!-- Info button -->
+                        <button
+                          type="button"
+                          class="flavor-info-btn"
+                          aria-label="More info about {{ block.settings.block_heading | default: flavor_name }}"
+                        >
+                          <svg
+                            width="13"
+                            height="12"
+                            viewBox="0 0 13 12"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <g clip-path="url(#clip0_1_2103)"><path d="M6.33399 0C5.1473 0 3.98726 0.351894 3.00057 1.01118C2.01387 1.67047 1.24484 2.60754 0.79071 3.7039C0.336584 4.80026 0.217764 6.00666 0.449275 7.17054C0.680787 8.33443 1.25223 9.40353 2.09135 10.2426C2.93046 11.0818 3.99956 11.6532 5.16344 11.8847C6.32733 12.1162 7.53373 11.9974 8.63009 11.5433C9.72644 11.0892 10.6635 10.3201 11.3228 9.33342C11.9821 8.34673 12.334 7.18669 12.334 6C12.3323 4.40923 11.6996 2.88411 10.5747 1.75926C9.44988 0.634414 7.92476 0.00172054 6.33399 0ZM6.33399 11C5.34508 11 4.37838 10.7068 3.55614 10.1573C2.73389 9.60794 2.09303 8.82705 1.71459 7.91342C1.33615 6.99979 1.23713 5.99445 1.43006 5.02455C1.62299 4.05464 2.09919 3.16373 2.79845 2.46447C3.49772 1.7652 4.38863 1.289 5.35854 1.09607C6.32844 0.903148 7.33377 1.00216 8.2474 1.3806C9.16103 1.75904 9.94193 2.3999 10.4913 3.22215C11.0407 4.04439 11.334 5.01109 11.334 6C11.3325 7.32564 10.8053 8.59656 9.86791 9.53393C8.93055 10.4713 7.65962 10.9985 6.33399 11Z" fill="#737373"/><path d="M6.33398 5H5.83398C5.70138 5 5.5742 5.05268 5.48043 5.14645C5.38666 5.24021 5.33398 5.36739 5.33398 5.5C5.33398 5.63261 5.38666 5.75979 5.48043 5.85355C5.5742 5.94732 5.70138 6 5.83398 6H6.33398V9C6.33398 9.13261 6.38666 9.25979 6.48043 9.35355C6.5742 9.44732 6.70138 9.5 6.83398 9.5C6.96659 9.5 7.09377 9.44732 7.18754 9.35355C7.28131 9.25979 7.33398 9.13261 7.33398 9V6C7.33398 5.73478 7.22863 5.48043 7.04109 5.29289C6.85355 5.10536 6.5992 5 6.33398 5Z" fill="#737373"/><path d="M6.33398 4C6.7482 4 7.08398 3.66421 7.08398 3.25C7.08398 2.83579 6.7482 2.5 6.33398 2.5C5.91977 2.5 5.58398 2.83579 5.58398 3.25C5.58398 3.66421 5.91977 4 6.33398 4Z" fill="#737373"/></g><defs><clipPath id="clip0_1_2103"><rect width="12" height="12" fill="white" transform="translate(0.333984)"/></clipPath></defs>
+                          </svg>
+                        </button>
+
+                        <div class="flavor-featured-image">
+                          {{ flavor_image | img_url: 'small' | img_tag }}
+                        </div>
+
+                        <div class="flavor-title">
+                          {{ flavor_name }}
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="flavor-controls">
+                          <!-- Default: ADD+ pill -->
+                          <button type="button" class="btn-add">WYBIERZ+</button>
+
+                          <!-- Active: qty bar (hidden until first add) -->
+                          <div class="qty-controls" hidden>
+                            <button type="button" class="btn-minus" aria-label="Decrease">−</button>
+                            <span class="qty-count">0</span>
+                            <button type="button" class="btn-plus" aria-label="Increase">+</button>
+                          </div>
+                        </div>
+
+                        {%- comment -%} Modal for this flavor {%- endcomment -%}
+                        <div
+                          class="flavor-modal"
+                          role="dialog"
+                          aria-modal="true"
+                          aria-labelledby="flavor-modal-title-{{ block.id }}"
+                          hidden
+                        >
+                          <div class="flavor-modal__overlay">&nbsp;</div>
+                          <div class="flavor-modal__dialog">
+                            <button class="flavor-modal__close" aria-label="Close">×</button>
+
+                            <div class="flavor-modal__image">
+                              {% if block.settings.block_image != blank %}
+                                {{
+                                  block.settings.block_image
+                                  | image_url: width: 480
+                                  | image_tag: loading: 'lazy', alt: block.settings.block_heading
+                                  | default: flavor_name
+                                }}
+                              {% else %}
+                                {{
+                                  flavor_image
+                                  | image_url: width: 480
+                                  | image_tag: loading: 'lazy', alt: block.settings.block_heading
+                                  | default: flavor_name
+                                }}
+                              {% endif %}
+                            </div>
+
+                            <h3 id="flavor-modal-title-{{ block.id }}" class="flavor-modal__title">
+                              {{ block.settings.block_heading | default: flavor_name }}
+                            </h3>
+
+                            {% if block.settings.block_subheading != blank %}
+                              <p class="flavor-modal__sub">{{ block.settings.block_subheading }}</p>
+                            {% endif %}
+
+                            <!-- Ratings row -->
+                            <div class="flavor-modal__ratings">
+                              {% assign r1 = block.settings.rating_1 | default: 1 %}
+                              {% assign r2 = block.settings.rating_2 | default: 1 %}
+                              {% assign r3 = block.settings.rating_3 | default: 1 %}
+
+                              <div class="rating-col">
+                                <div class="rating-dots">
+                                  <span class="dot{% if r1 >= 1 %} is-on{% endif %}"></span>
+                                  <span class="dot{% if r1 >= 2 %} is-on{% endif %}"></span>
+                                  <span class="dot{% if r1 >= 3 %} is-on{% endif %}"></span>
+                                </div>
+                                <div class="rating-label">{{ block.settings.heading_1 }}</div>
+                              </div>
+
+                              <div class="rating-col">
+                                <div class="rating-dots">
+                                  <span class="dot{% if r2 >= 1 %} is-on{% endif %}"></span>
+                                  <span class="dot{% if r2 >= 2 %} is-on{% endif %}"></span>
+                                  <span class="dot{% if r2 >= 3 %} is-on{% endif %}"></span>
+                                </div>
+                                <div class="rating-label">{{ block.settings.heading_2 }}</div>
+                              </div>
+ 
+                              <div class="rating-col">
+                                <div class="rating-dots">
+                                  <span class="dot{% if r3 >= 1 %} is-on{% endif %}"></span>
+                                  <span class="dot{% if r3 >= 2 %} is-on{% endif %}"></span>
+                                  <span class="dot{% if r3 >= 3 %} is-on{% endif %}"></span>
+                                </div>
+                                <div class="rating-label">{{ block.settings.heading_3 }}</div>
+                              </div>
+                            </div>
+
+                            {% if block.settings.block_description != blank %}
+                              <p class="flavor-modal__desc">{{ block.settings.block_description }}</p>
+                            {% endif %}
+
+                            {% if section.settings.cta_button_text != blank %}
+                              <a href="{{section.settings.cta_button_url}}" class="flavor-modal__cta">
+                                {{- section.settings.cta_button_text -}}
+                              </a>
+                            {% endif %}
+                          </div>
+                        </div>
+                        <style>
+                          .single-flavor_product[data-block_id="{{block.id}}"] .flavor-modal__title {
+                          color:{{block.settings.title_color_popup}};
+                          }
+                          .single-flavor_product[data-block_id="{{block.id}}"] .flavor-modal__dialog {
+                          background:{{block.settings.background_color_popup}};
+                          }
+
+                          .single-flavor_product[data-block_id="{{block.id}}"] .flavor-modal__sub,
+                          .single-flavor_product[data-block_id="{{block.id}}"] .flavor-modal__desc,
+                          .single-flavor_product[data-block_id="{{block.id}}"] .flavor-modal__cta
+                          {
+                          color:{{block.settings.content_color_popup}};
+                          }
+
+                          .single-flavor_product[data-block_id="{{block.id}}"] .rating-label {
+                          color:{{block.settings.rating_text_color}};
+                          }
+
+                          .single-flavor_product[data-block_id="{{block.id}}"] .flavor-modal__ratings .rating-dots .dot.is-on{
+                           background:{{ block.settings.rating_color_cstm }};
+                          }
+                          
+                        </style>
+                      </div>
+                    {% endif %}
+                  {% endif %}
+                {% endfor %}
+              </div>
+
+              {% if section.blocks.size > 6 and section.settings.enable_see_more_btn %}
+                <div class="flavour-products-see-more">
+                  <button
+                    data-see_more="{{section.settings.see_more_btn_text}}"
+                    data-see_less="{{section.settings.see_less_btn_text}}"
+                    type="button"
+                    class="btn-see-more"
+                    aria-controls="flavour-list"
+                    aria-expanded="false"
+                  >
+                    <span class="label">{{section.settings.see_more_btn_text}}</span>
+                    <span class="chev" aria-hidden="true">
+                      <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.0321 1.1574C10.9624 1.0871 10.8794 1.0313 10.7881 0.993227C10.6967 0.95515 10.5986 0.935547 10.4996 0.935547C10.4006 0.935547 10.3026 0.95515 10.2112 0.993227C10.1198 1.0313 10.0368 1.0871 9.96712 1.1574L6.53212 4.5924C6.4624 4.66269 6.37945 4.71849 6.28805 4.75656C6.19666 4.79464 6.09863 4.81424 5.99962 4.81424C5.90061 4.81424 5.80258 4.79464 5.71119 4.75656C5.61979 4.71849 5.53684 4.66269 5.46712 4.5924L2.03212 1.1574C1.9624 1.0871 1.87944 1.0313 1.78805 0.993227C1.69666 0.95515 1.59863 0.935547 1.49962 0.935547C1.40061 0.935547 1.30258 0.95515 1.21119 0.993227C1.11979 1.0313 1.03684 1.0871 0.967118 1.1574C0.82743 1.29792 0.749023 1.48801 0.749023 1.68615C0.749023 1.88428 0.82743 2.07437 0.967118 2.2149L4.40962 5.6574C4.83149 6.07875 5.40337 6.31542 5.99962 6.31542C6.59587 6.31542 7.16774 6.07875 7.58962 5.6574L11.0321 2.2149C11.1718 2.07437 11.2502 1.88428 11.2502 1.68615C11.2502 1.48801 11.1718 1.29792 11.0321 1.1574Z" fill="black"/>
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+              {% endif %}
+
+              {% if section.settings.save_on_bundle != blank %}
+                <div class="savetextbundle-area">
+                  {% if section.settings.save_on_bundle_icon != blank %}
+                    <div class="savetextbundle-area-inner-icon">
+                      <img loading="lazy"
+                        src="{{ section.settings.save_on_bundle_icon | img_url: 'master' }}"
+                        alt="{{ section.settings.save_on_bundle_icon.alt }}"
+                      >
+                    </div>
+                  {% else %}
+                    <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M21 10.5C21 9.07728 20.3752 7.73503 19.3156 6.89153C19.4381 5.47228 18.9306 4.0819 17.9243 3.07478C16.9181 2.0694 15.5312 1.56015 14.182 1.71415C12.4197 -0.522347 8.6126 -0.564347 6.89147 1.68353C4.0626 1.34753 1.34222 4.01103 1.71497 6.81803C-0.521528 8.58028 -0.564403 12.3874 1.68435 14.1094C1.56185 15.5287 2.06935 16.919 3.0756 17.9262C4.08185 18.9315 5.47047 19.4408 6.81797 19.2868C8.58022 21.5233 12.3873 21.5653 14.1085 19.3174C15.526 19.439 16.9172 18.9333 17.9243 17.9262C18.9297 16.9199 19.4372 15.5287 19.285 14.1838C20.3752 13.2668 21 11.9245 21 10.5018V10.5ZM6.99997 7.87503C7.00522 6.73053 8.74472 6.73053 8.74997 7.87503C8.74472 9.01953 7.00522 9.01953 6.99997 7.87503ZM9.47797 13.6107C9.20847 14.0158 8.6616 14.119 8.26435 13.853C7.86185 13.5853 7.75335 13.0419 8.02197 12.6394L11.522 7.3894C11.7897 6.98778 12.3322 6.87753 12.7356 7.14703C13.1381 7.41478 13.2466 7.95815 12.978 8.36065L9.47797 13.6107ZM13.125 14C11.9805 13.9948 11.9805 12.2553 13.125 12.25C14.2695 12.2553 14.2695 13.9948 13.125 14Z" fill="#FF612B"/>
+                    </svg>
+                  {% endif %}
+                  {{ section.settings.save_on_bundle }}
+                </div>
+              {% endif %}
+              <div id="bundle-needmore" class="bundle-needmore" role="alert" aria-live="polite" hidden>
+                <span class="bundle-needmore__icon" aria-hidden="true">!</span>
+                <span class="bundle-needmore__text">Add 3 more flavors to continue!</span>
+              </div>
+              {% if section.settings.enable_atc_button %}
+                <div class="bundle-atc-wrapper">
+                  <button class="bundle_atc" id="bundle_atc_reg">
+                    <span class="atc_text">{{section.settings.atc_button_text}}</span>
+                    <span>-</span>
+                    <span class="final-atc-price">
+                      <span class="price" aria-live="polite">{{ v.price | money }}</span>
+                    </span>
+                  </button>
+                </div>
+              {% endif %}
+              {% assign btnbelow_text_1 = section.settings.btnbelow_text_1 %}
+              {% assign btnbelow_text_2 = section.settings.btnbelow_text_2 %}
+              {% if btnbelow_text_1 != blank or btnbelow_text_2 != blank %}
+                <div class="btnbelow_text-wrapper">
+                  {% if btnbelow_text_1 != blank %}
+                    <div class="btnbelow_text-inner btnbelow_text_1">
+                      <span class="btnbelow_text">
+                        {{ section.settings.btnbelow_svg_1 }}
+                        {{ btnbelow_text_1 }}
+                      </span>
+                    </div>
+                  {% endif %}
+                  <span class="block-divider-element"></span>
+                  {% if btnbelow_text_2 != blank %}
+                    <div class="btnbelow_text-inner btnbelow_text_2">
+                      <span class="btnbelow_text">
+                        {{ section.settings.btnbelow_svg_2 }}
+                        {{ btnbelow_text_2 }}
+                      </span>
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="section--accordian-blocks">
+            {% for block in section.blocks %}
+              {% if block.type == 'collapsible_tab' %}
+                <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
+                  <details
+                    id="Details-{{ block.id }}-{{ section.id }}"
+                    {% if block.settings.default_open_accordion %}
+                      open
+                    {% endif %}
+                  >
+                    <summary>
+                      <div class="summary__title">
+                        {% render 'icon-accordion', icon: block.settings.icon %}
+                        <h2 class="h4 accordion__title inline-richtext">
+                          {{ block.settings.heading | default: block.settings.page.title | escape }}
+                        </h2>
+                      </div>
+                      <svg width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0.646447 0.646447C0.841709 0.451184 1.15829 0.451184 1.35355 0.646447L7 6.29289L12.6464 0.646447C12.8417 0.451184 13.1583 0.451184 13.3536 0.646447C13.5488 0.841709 13.5488 1.15829 13.3536 1.35355L7.35355 7.35355C7.15829 7.54882 6.84171 7.54882 6.64645 7.35355L0.646447 1.35355C0.451184 1.15829 0.451184 0.841709 0.646447 0.646447Z" fill="#151515"/>
+                      </svg>
+                    </summary>
+                    <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
+                      {{ block.settings.content }}
+                      {{ block.settings.page.content }}
+                    </div>
+                  </details>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Bundle",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Choose product to call product images"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Starter Pack"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Sub Heading",
+      "default": "Choose your device, pick your flavours and start your journey today."
+    },
+    {
+      "type": "header",
+      "content": "Option 1"
+    },
+    {
+      "type": "text",
+      "id": "main_product_heading",
+      "label": "Heading",
+      "default": "1. Choose Your Device -"
+    },
+    {
+      "type": "text",
+      "id": "main_product_subheading",
+      "label": "Sub Heading",
+      "default": "Sleek, reusable, and made for everyday use"
+    },
+    {
+      "type": "header",
+      "content": "Product 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_product_1_image",
+      "label": "Image 1"
+    },
+    {
+      "type": "text",
+      "id": "main_product_1_heading",
+      "label": "Heading 1",
+      "default": "Prominet",
+      "info": "This should match with Option 1 (Value 1) in original product"
+    },
+    {
+      "type": "text",
+      "id": "main_product_1_subheading",
+      "label": "Sub Heading 1",
+      "default": "Sleek, reusable, and made for everyday use"
+    },
+    {
+      "type": "text",
+      "id": "main_product_1_btntext",
+      "label": "Button Text 1",
+      "default": "Select - €0"
+    },
+    {
+      "type": "text",
+      "id": "main_product_1_btntext_selected",
+      "label": "Button Text 1 (When Selected)",
+      "default": "Selected"
+    },
+    {
+      "type": "header",
+      "content": "Product 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_product_2_image",
+      "label": "Image 2"
+    },
+    {
+      "type": "text",
+      "id": "main_product_2_heading",
+      "label": "Heading 2",
+      "default": "Solano",
+      "info": "This should match with Option 1 (Value 2) in original product"
+    },
+    {
+      "type": "text",
+      "id": "main_product_2_subheading",
+      "label": "Sub Heading 2",
+      "default": "Sleek, reusable, and made for everyday use"
+    },
+    {
+      "type": "text",
+      "id": "main_product_2_btntext",
+      "label": "Button Text 2",
+      "default": "Select - €+62"
+    },
+    {
+      "type": "text",
+      "id": "main_product_2_btntext_selected",
+      "label": "Button Text 2 (When Selected)",
+      "default": "Selected"
+    },
+    {
+      "type": "header",
+      "content": "Product 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_product_3_image",
+      "label": "Image 3"
+    },
+    {
+      "type": "text",
+      "id": "main_product_3_heading",
+      "label": "Heading 3",
+      "default": "Quit Together",
+      "info": "This should match with Option 1 (Value 3) in original product"
+    },
+    {
+      "type": "text",
+      "id": "main_product_3_subheading",
+      "label": "Sub Heading 3",
+      "default": "Sleek, reusable, and made for everyday use"
+    },
+    {
+      "type": "text",
+      "id": "main_product_3_btntext",
+      "label": "Button Text 3",
+      "default": "Select - €+98"
+    },
+    {
+      "type": "text",
+      "id": "main_product_3_btntext_selected",
+      "label": "Button Text 3 (When Selected)",
+      "default": "Selected"
+    },
+    {
+      "type": "image_picker",
+      "id": "save_percentage_badge_image",
+      "label": "Save Percentage Image"
+    },
+    {
+      "type": "text",
+      "id": "save_percentage_text",
+      "label": "Save Percentage Text",
+      "default": "Save 25%"
+    },
+    {
+      "type": "header",
+      "content": "Option 2"
+    },
+    {
+      "type": "text",
+      "id": "flavours_heading",
+      "label": "Heading",
+      "default": "2. Select flavor cores"
+    },
+    {
+      "type": "text",
+      "id": "flavours_subheading",
+      "label": "Subheading",
+      "default": "🔥 Sorted on popularity"
+    },
+    {
+      "type": "header",
+      "content": "Option 2 Values (for Packs)"
+    },
+    {
+      "type": "text",
+      "id": "variant_pack_1",
+      "label": "Variant Name 1",
+      "default": "3 Pack",
+      "info": "This should match with Option 2 (Value 1) in original product"
+    },
+    {
+      "type": "range",
+      "id": "set_pack_1",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "label": "Set Pack 1",
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "variant_pack_2",
+      "label": "Variant Name 2",
+      "default": "6 Pack",
+      "info": "This should match with Option 2 (Value 2) in original product"
+    },
+    {
+      "type": "range",
+      "id": "set_pack_2",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "label": "Set Pack 2",
+      "default": 6
+    },
+    {
+      "type": "text",
+      "id": "variant_pack_3",
+      "label": "Variant Name 3",
+      "default": "Complete Pack",
+      "info": "This should match with Option 2 (Value 3) in original product"
+    },
+    {
+      "type": "range",
+      "id": "set_pack_3",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "label": "Set Pack 3",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "select_pack_onpage",
+      "label": "Select Pack Onpage load",
+      "options": [
+        {
+          "value": "1",
+          "label": "First Option"
+        },
+        {
+          "value": "2",
+          "label": "Second Option"
+        },
+        {
+          "value": "3",
+          "label": "Third Option"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Flavours List are managing through blocks"
+    },
+    {
+      "type": "header",
+      "content": "Content After Flavor List"
+    },
+    {
+      "type": "image_picker",
+      "id": "save_on_bundle_icon",
+      "label": "Icon with Save Text on Bundle"
+    },
+    {
+      "type": "richtext",
+      "id": "save_on_bundle",
+      "label": "Save Text on Bundle",
+      "default": "<p>Save 15% when you bundle 3 flavors"
+    },
+    {
+      "type": "header",
+      "content": "See more button"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_see_more_btn",
+      "label": "Show See More Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "see_more_btn_text",
+      "label": "See More Text",
+      "default": "See More Flavors"
+    },
+    {
+      "type": "text",
+      "id": "see_less_btn_text",
+      "label": "See Less Text",
+      "default": "See Fewer Flavors"
+    },
+    {
+      "type": "header",
+      "content": "ATC Button Area"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_atc_button",
+      "label": "Show ATC Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "atc_button_text",
+      "label": "ATC Button Text",
+      "default": "Add to cart"
+    },
+    {
+      "type": "header",
+      "content": "Text Below Button"
+    },
+    {
+      "type": "textarea",
+      "id": "btnbelow_svg_1",
+      "label": "SVG 1"
+    },
+    {
+      "type": "text",
+      "id": "btnbelow_text_1",
+      "label": "Text 1",
+      "default": "30-day risk-free trial"
+    },
+    {
+      "type": "textarea",
+      "id": "btnbelow_svg_2",
+      "label": "SVG 2"
+    },
+    {
+      "type": "text",
+      "id": "btnbelow_text_2",
+      "label": "Text 2",
+      "default": "Free & Fasting Shipping"
+    },
+    {
+      "type": "header",
+      "content": "Flavor Popup"
+    },
+    {
+      "type": "text",
+      "id": "cta_button_text",
+      "label": "CTA Button Text",
+      "default": "See Natural Ingredients"
+    },
+    {
+      "type": "text",
+      "id": "cta_button_url",
+      "label": "CTA Button URL",
+      "default": "#"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "flavor_product",
+      "name": "Flavor Product",
+      "limit": 24,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Flavor Card - Popup Colors"
+        },
+        {
+          "type": "color",
+          "id": "background_color_popup",
+          "label": "Popup Background Color",
+          "default": "#FFDFD7"
+        },
+        {
+          "type": "color",
+          "id": "title_color_popup",
+          "label": "Popup Title Color",
+          "default": "#e15031"
+        },
+        {
+          "type": "color",
+          "id": "content_color_popup",
+          "label": "Popup Text Color",
+          "default": "#e15031"
+        },
+        {
+          "type":"color",
+          "id":"rating_color_cstm",
+          "label":"Rating Color",
+          "default": "#e15031"
+        },
+        {
+          "type": "header",
+          "content": "Flavor Card"
+        },
+        {
+          "type": "image_picker",
+          "id": "flavor_image",
+          "label": "Flavor Image"
+        },
+        {
+          "type": "text",
+          "id": "flavor_name",
+          "label": "Flavor Name",
+          "default": "Flavor Name"
+        },
+        {
+          "type": "header",
+          "content": "Popup Content"
+        },
+        {
+          "type": "image_picker",
+          "id": "block_image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "block_heading",
+          "label": "Heading",
+          "default": "Product Heading"
+        },
+        {
+          "type": "text",
+          "id": "block_subheading",
+          "label": "Sub Heading",
+          "default": "Short description of this product"
+        },
+        {
+          "type": "textarea",
+          "id": "block_description",
+          "label": "Description",
+          "default": "Each pack contains 3 cores, and each core flavor strength lasts for 3 days with repeated use."
+        },
+        {
+          "type": "header",
+          "content": "Savoury, Throat Hit, Sweetness"
+        },
+        {
+          "type": "color",
+          "id": "rating_text_color",
+          "label": "Rating Text Color",
+          "default": "#1e1e1e"
+        },
+        {
+          "type": "header",
+          "content": "Column 1"
+        },
+        {
+          "type": "range",
+          "id": "rating_1",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "label": "Rating 1",
+          "default": 2
+        },
+        {
+          "type": "text",
+          "id": "heading_1",
+          "label": "Heading 1",
+          "default": "Savoury"
+        },
+        {
+          "type": "range",
+          "id": "rating_2",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "label": "Rating 2",
+          "default": 2
+        },
+        {
+          "type": "text",
+          "id": "heading_2",
+          "label": "Heading 2",
+          "default": "Throat Hit"
+        },
+        {
+          "type": "range",
+          "id": "rating_3",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "label": "Rating 3",
+          "default": 3
+        },
+        {
+          "type": "text",
+          "id": "heading_3",
+          "label": "Heading 3",
+          "default": "Sweetness"
+        }
+      ]
+    },
+
+
+    {
+    
+      "type": "info_block",
+      "name": "Icon with text block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon (SVG or Image)"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    
+    },
+
+
+    {
+      "type": "collapsible_tab",
+      "name": "t:sections.main-product.blocks.collapsible_tab.name",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "default_open_accordion",
+          "label": "Set Default Open",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "t:sections.main-product.blocks.collapsible_tab.settings.heading.default",
+          "label": "t:sections.main-product.blocks.collapsible_tab.settings.heading.label"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__1.label"
+            },
+            {
+              "value": "apple",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__2.label"
+            },
+            {
+              "value": "banana",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__3.label"
+            },
+            {
+              "value": "bottle",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__4.label"
+            },
+            {
+              "value": "box",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__5.label"
+            },
+            {
+              "value": "carrot",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__6.label"
+            },
+            {
+              "value": "chat_bubble",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__7.label"
+            },
+            {
+              "value": "check_mark",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__8.label"
+            },
+            {
+              "value": "clipboard",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__9.label"
+            },
+            {
+              "value": "dairy",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__10.label"
+            },
+            {
+              "value": "dairy_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__11.label"
+            },
+            {
+              "value": "dryer",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__12.label"
+            },
+            {
+              "value": "eye",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__13.label"
+            },
+            {
+              "value": "fire",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__14.label"
+            },
+            {
+              "value": "gluten_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__15.label"
+            },
+            {
+              "value": "heart",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__16.label"
+            },
+            {
+              "value": "iron",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__17.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__18.label"
+            },
+            {
+              "value": "leather",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__19.label"
+            },
+            {
+              "value": "lightning_bolt",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__20.label"
+            },
+            {
+              "value": "lipstick",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__21.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__22.label"
+            },
+            {
+              "value": "map_pin",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__23.label"
+            },
+            {
+              "value": "nut_free",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__24.label"
+            },
+            {
+              "value": "pants",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__25.label"
+            },
+            {
+              "value": "paw_print",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__26.label"
+            },
+            {
+              "value": "pepper",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__27.label"
+            },
+            {
+              "value": "perfume",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__28.label"
+            },
+            {
+              "value": "plane",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__29.label"
+            },
+            {
+              "value": "plant",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__30.label"
+            },
+            {
+              "value": "price_tag",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__31.label"
+            },
+            {
+              "value": "question_mark",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__32.label"
+            },
+            {
+              "value": "recycle",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__33.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__34.label"
+            },
+            {
+              "value": "ruler",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__35.label"
+            },
+            {
+              "value": "serving_dish",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__36.label"
+            },
+            {
+              "value": "shirt",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__37.label"
+            },
+            {
+              "value": "shoe",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__38.label"
+            },
+            {
+              "value": "silhouette",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__39.label"
+            },
+            {
+              "value": "snowflake",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__40.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__41.label"
+            },
+            {
+              "value": "stopwatch",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__42.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__43.label"
+            },
+            {
+              "value": "washing",
+              "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.options__44.label"
+            }
+          ],
+          "default": "check_mark",
+          "label": "t:sections.main-product.blocks.collapsible_tab.settings.icon.label"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.main-product.blocks.collapsible_tab.settings.content.label"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:sections.main-product.blocks.collapsible_tab.settings.page.label"
+        }
+      ]
+    }
+  ],
+  
+  "presets": [
+    {
+      "name": "Featured Bundle",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

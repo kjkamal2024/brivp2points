@@ -1,0 +1,408 @@
+<!-- BEGIN app block: shopify://apps/trackbee-connect/blocks/trackbee/4ee1d514-671e-48bf-bd4e-9373f4af089a -->
+
+<script type="load" d-src="https://capi-automation.s3.us-east-2.amazonaws.com/public/client_js/clientParamsHelper/clientParamsHelper.bundle.js"></script>
+<script type="load" d-src="https://cdn.shopify.com/extensions/2d4a0b8e-f049-4f1f-866a-245a22a86ac3/trackbee-connect-84/assets/trackbee.min.js"></script>
+
+<!-- END app block -->
+
+<!-- BEGIN app block: shopify://apps/okendo/blocks/theme-settings/bb689e69-ea70-4661-8fb7-ad24a2e23c29 --><!-- BEGIN app snippet: header-metafields -->
+
+    {{ shop.metafields.okendo.ReferralSettings.value | replace: 'type="text/javascript" defer="" src', 'type="load" d-src' }}
+
+
+    {{ shop.metafields.okendo.WidgetPreRenderStyleTags.value }}
+    {{ shop.metafields.okendo.ThemeHeaderContent.value }}
+
+
+
+
+
+
+
+    {{ shop.metafields.okendo.QuizSettings.value }}
+
+
+
+
+    {{ shop.metafields.okendo.LoyaltySettings.value }}
+
+    
+
+<!-- END app snippet -->
+    <!-- BEGIN app snippet: okendo-reviews-json-ld -->
+<!-- END app snippet -->
+
+<!-- BEGIN app snippet: widget-plus-initialisation-script -->
+
+
+
+
+    <script type="load" id="okendo-reviews-script" d-src="https://d3hw6dc1ow8pp2.cloudfront.net/reviews-widget-plus/js/okendo-reviews.js"></script>
+
+<!-- END app snippet -->
+
+
+<!-- END app block -->
+<!-- BEGIN app block: shopify://apps/consentik-cookie/blocks/omega-cookies-notification/13cba824-a338-452e-9b8e-c83046a79f21 --><script type="load" d-src="https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/jQueryOT.min.js"></script>
+
+<script>
+    window.otCKAppData = {};
+    var otCKRequestDataInfo = {};
+    var otCKRootLink = '';
+    var otCKSettings = {};
+    window.OCBCookies = []
+    window.OCBCategories = []
+    window['otkConsent'] = window['otkConsent'] || {};
+    window.otJQuerySource = "https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/jQueryOT.min.js"
+</script>
+
+
+
+    <script>
+        console.log('UN ACTIVE CROSS', 0)
+        function __remvoveCookie(name) {
+            document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+        }
+
+        __remvoveCookie('__cross_accepted');
+    </script>
+
+
+
+
+
+    <script>
+        let otCKEnableDebugger = 0;
+    </script>
+
+
+
+
+    <script>
+        window.cstCookiesData = {"rootLink":"https://apps.consentik.com/consentik","cookies":[{"id":14557022,"cookie_status":true,"cookie_name":"_ab","cookie_description":"Used in connection with access to admin.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"Session","privacy_link":null,"wildcard":false,"expired_time":"Session","type":"First-party"},{"id":14557023,"cookie_status":true,"cookie_name":"_secure_session_id","cookie_description":"Used in connection with navigation through a storefront.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"24 hours","privacy_link":null,"wildcard":false,"expired_time":"24 hours","type":"First-party"},{"id":14557024,"cookie_status":true,"cookie_name":"Cart","cookie_description":"Used in connection with shopping cart.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"2 weeks","privacy_link":null,"wildcard":false,"expired_time":"2 weeks","type":"First-party"},{"id":14557025,"cookie_status":true,"cookie_name":"cart_currency","cookie_description":"Used in connection with shopping cart.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"2 weeks","privacy_link":null,"wildcard":false,"expired_time":"2 weeks","type":"First-party"},{"id":14557026,"cookie_status":true,"cookie_name":"cart_sig","cookie_description":"Used in connection with checkout.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"2 weeks","privacy_link":null,"wildcard":false,"expired_time":"2 weeks","type":"First-party"},{"id":14557027,"cookie_status":true,"cookie_name":"cart_ts","cookie_description":"Used in connection with checkout.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"1 hour","privacy_link":null,"wildcard":false,"expired_time":"1 hour","type":"First-party"},{"id":14557028,"cookie_status":true,"cookie_name":"cart_ver","cookie_description":"Used in connection with shopping cart.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"Session","privacy_link":null,"wildcard":false,"expired_time":"Session","type":"First-party"},{"id":14557029,"cookie_status":true,"cookie_name":"checkout","cookie_description":"Used in connection with checkout.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"1 year","privacy_link":null,"wildcard":false,"expired_time":"1 year","type":"First-party"},{"id":14557030,"cookie_status":true,"cookie_name":"checkout_token","cookie_description":"Used in connection with checkout.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"30 minutes","privacy_link":null,"wildcard":false,"expired_time":"30 minutes","type":"First-party"},{"id":14557031,"cookie_status":true,"cookie_name":"cookietest","cookie_description":"Used in connection with navigation through a storefront.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"2 weeks","privacy_link":null,"wildcard":false,"expired_time":"2 weeks","type":"First-party"},{"id":14557032,"cookie_status":true,"cookie_name":"master_device_id","cookie_description":"Used in connection with merchant login.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"2 years","privacy_link":null,"wildcard":false,"expired_time":"2 years","type":"First-party"},{"id":14557033,"cookie_status":true,"cookie_name":"previous_checkout_token","cookie_description":"Used in connection with checkout.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"1 hour","privacy_link":null,"wildcard":false,"expired_time":"1 hour","type":"First-party"},{"id":14557034,"cookie_status":true,"cookie_name":"previous_step","cookie_description":"Used in connection with checkout.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"1 hour","privacy_link":null,"wildcard":false,"expired_time":"1 hour","type":"First-party"},{"id":14557035,"cookie_status":true,"cookie_name":"remember_me","cookie_description":"Used in connection with checkout.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"1 year","privacy_link":null,"wildcard":false,"expired_time":"1 year","type":"First-party"},{"id":14557036,"cookie_status":true,"cookie_name":"Secret","cookie_description":"Used in connection with checkout.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"1 hour","privacy_link":null,"wildcard":false,"expired_time":"1 hour","type":"First-party"},{"id":14557037,"cookie_status":true,"cookie_name":"Secure_customer_sig","cookie_description":"Used in connection with customer login.\n","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"20 years","privacy_link":null,"wildcard":false,"expired_time":"20 years","type":"First-party"},{"id":14557038,"cookie_status":true,"cookie_name":"storefront_digest","cookie_description":"Used in connection with customer login.\n","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"Session","privacy_link":null,"wildcard":false,"expired_time":"Session","type":"First-party"},{"id":14557039,"cookie_status":true,"cookie_name":"_shopify_country","cookie_description":"Used in connection with checkout.\n","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"Session","privacy_link":null,"wildcard":false,"expired_time":"Session","type":"First-party"},{"id":14557040,"cookie_status":true,"cookie_name":"_shopify_m","cookie_description":"Used for managing customer privacy settings.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"1 year","privacy_link":null,"wildcard":false,"expired_time":"1 year","type":"First-party"},{"id":14557041,"cookie_status":true,"cookie_name":"_shopify_tm","cookie_description":"Used for managing customer privacy settings.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"30 minutes","privacy_link":null,"wildcard":false,"expired_time":"30 minutes","type":"First-party"},{"id":14557042,"cookie_status":true,"cookie_name":"_shopify_tw","cookie_description":"Used for managing customer privacy settings.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"2 weeks","privacy_link":null,"wildcard":false,"expired_time":"2 weeks","type":"First-party"},{"id":14557043,"cookie_status":true,"cookie_name":"_storefront_u","cookie_description":"Used to facilitate updating customer account information.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"1 minute","privacy_link":null,"wildcard":false,"expired_time":"1 minute","type":"First-party"},{"id":14557044,"cookie_status":true,"cookie_name":"_tracking_consent","cookie_description":"Tracking preferences.\n","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"1 year","privacy_link":null,"wildcard":false,"expired_time":"1 year","type":"First-party"},{"id":14557045,"cookie_status":true,"cookie_name":"tracked_start_checkout","cookie_description":"Used in connection with checkout.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"1 hour","privacy_link":null,"wildcard":false,"expired_time":"1 hour","type":"First-party"},{"id":14557046,"cookie_status":true,"cookie_name":"_Brochure_session","cookie_description":"Used in connection with browsing through site.","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"Session","privacy_link":null,"wildcard":false,"expired_time":"Session","type":"First-party"},{"id":14557047,"cookie_status":true,"cookie_name":"identity_state","cookie_description":"Used in connection with customer authentication","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"Session","privacy_link":null,"wildcard":false,"expired_time":"Session","type":"First-party"},{"id":14557048,"cookie_status":true,"cookie_name":"identity_state_<<id>>","cookie_description":"Used in connection with customer authentication","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"Session","privacy_link":null,"wildcard":false,"expired_time":"Session","type":"First-party"},{"id":14557049,"cookie_status":true,"cookie_name":"identity_customer_account_number","cookie_description":"Used in connection with customer authentication","category_id":58468,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"1 year","privacy_link":null,"wildcard":false,"expired_time":"1 year","type":"First-party"},{"id":14557050,"cookie_status":true,"cookie_name":"_consentik_cookie_*","cookie_description":"Used to save customer's consent","category_id":58469,"platform":"Consentik (Shopify App)","domain":"brivpl.myshopify.com","retention_period":"6–12 months","privacy_link":null,"wildcard":false,"expired_time":"6–12 months","type":"First-party"},{"id":14557051,"cookie_status":true,"cookie_name":"cookiesNotification","cookie_description":"Used to save customer's consent","category_id":58469,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"6–12 months","privacy_link":null,"wildcard":false,"expired_time":"6–12 months","type":"First-party"},{"id":14557052,"cookie_status":true,"cookie_name":"_landing_page","cookie_description":"Track landing pages.","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"2 weeks","privacy_link":null,"wildcard":false,"expired_time":"2 weeks","type":"First-party"},{"id":14557053,"cookie_status":true,"cookie_name":"_orig_referrer","cookie_description":"Track landing pages.\n","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"2 weeks","privacy_link":null,"wildcard":false,"expired_time":"2 weeks","type":"First-party"},{"id":14557054,"cookie_status":true,"cookie_name":"_s","cookie_description":"Shopify analytics.\n","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"30 minutes","privacy_link":null,"wildcard":false,"expired_time":"30 minutes","type":"First-party"},{"id":14557055,"cookie_status":true,"cookie_name":"_shopify_d","cookie_description":"Shopify analytics.","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"Session","privacy_link":null,"wildcard":false,"expired_time":"Session","type":"First-party"},{"id":14557056,"cookie_status":true,"cookie_name":"_shopify_fs","cookie_description":"Shopify analytics.","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"1 day","privacy_link":null,"wildcard":false,"expired_time":"1 day","type":"First-party"},{"id":14557057,"cookie_status":true,"cookie_name":"_shopify_s","cookie_description":"Shopify analytics.","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"30 minutes","privacy_link":null,"wildcard":false,"expired_time":"30 minutes","type":"First-party"},{"id":14557058,"cookie_status":true,"cookie_name":"_shopify_sa_p","cookie_description":"Shopify analytics relating to marketing & referrals.\n","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"30 minutes","privacy_link":null,"wildcard":false,"expired_time":"30 minutes","type":"First-party"},{"id":14557059,"cookie_status":true,"cookie_name":"_shopify_sa_t","cookie_description":"Shopify analytics relating to marketing & referrals.\n","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"30 minutes","privacy_link":null,"wildcard":false,"expired_time":"30 minutes","type":"First-party"},{"id":14557060,"cookie_status":true,"cookie_name":"_shopify_y","cookie_description":"Shopify analytics.","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"1 year","privacy_link":null,"wildcard":false,"expired_time":"1 year","type":"First-party"},{"id":14557061,"cookie_status":true,"cookie_name":"_y","cookie_description":"Shopify analytics.","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"1 year","privacy_link":null,"wildcard":false,"expired_time":"1 year","type":"First-party"},{"id":14557062,"cookie_status":true,"cookie_name":"_shopify_uniq","cookie_description":"Track landing pages.","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"Session","privacy_link":null,"wildcard":false,"expired_time":"Session","type":"First-party"},{"id":14557063,"cookie_status":true,"cookie_name":"ab_test_*","cookie_description":"Shopify analytics.","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"Varies","privacy_link":null,"wildcard":false,"expired_time":"Varies","type":"First-party"},{"id":14557064,"cookie_status":true,"cookie_name":"ki_r","cookie_description":"Shopify analytics.","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"Session","privacy_link":null,"wildcard":false,"expired_time":"Session","type":"First-party"},{"id":14557065,"cookie_status":true,"cookie_name":"ki_t","cookie_description":"Shopify analytics.","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"Session","privacy_link":null,"wildcard":false,"expired_time":"Session","type":"First-party"},{"id":14557066,"cookie_status":true,"cookie_name":"customer_auth_provider","cookie_description":"Shopify analytics.","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"Session","privacy_link":null,"wildcard":false,"expired_time":"Session","type":"First-party"},{"id":14557067,"cookie_status":true,"cookie_name":"customer_auth_session_created_at","cookie_description":"Shopify analytics.","category_id":58471,"platform":"Shopify","domain":"brivpl.myshopify.com","retention_period":"Session","privacy_link":null,"wildcard":false,"expired_time":"Session","type":"First-party"}],"category":[{"id":58468,"category_status":true,"category_name":"Niezbędne","category_description":"Ta strona używa plików cookie do analizy ruchu, personalizacji treści i/lub reklam oraz dostarczania treści wideo. Udostępniamy również informacje o korzystaniu z naszej strony naszym partnerom analitycznym i reklamowym, którzy mogą je łączyć z innymi informacjami, które im przekazałeś lub które zebrali podczas korzystania z ich usług.","is_necessary":true,"name_consent":"necessary"},{"id":58469,"category_status":true,"category_name":"Preferencje","category_description":"Pliki cookie preferencji umożliwiają stronie internetowej zapamiętywanie informacji, które zmieniają sposób działania lub wygląd strony, takich jak preferowany język lub region, w którym się znajdujesz.","is_necessary":false,"name_consent":"preferences"},{"id":58470,"category_status":true,"category_name":"Marketing","category_description":"Pliki cookie marketingowe są używane do śledzenia odwiedzających na różnych stronach internetowych. Intencją jest wyświetlanie reklam, które są istotne i angażujące dla indywidualnego użytkownika, a tym samym bardziej wartościowe dla wydawców i reklamodawców zewnętrznych.","is_necessary":false,"name_consent":"marketing"},{"id":58471,"category_status":true,"category_name":"Analityka","category_description":"Pliki cookie statystyczne pomagają właścicielom stron internetowych zrozumieć, jak odwiedzający wchodzą w interakcję ze stronami internetowymi, zbierając i raportując informacje anonimowo.","is_necessary":false,"name_consent":"analytics"}]};
+    </script>
+
+
+
+    <script>
+        window.cstMultipleLanguages = {"rootLink":"https://apps.consentik.com/consentik","config":{"id":2329,"default_language":"en","language_detection_method":"url","enable":"0","language_list":["en"],"unpublish_language":[],"active_selector":"0"},"cookieInformation":[{"id":923,"trigger":"Szczegóły plików cookie","name":"Nazwa","provider":"Dostawca","domain":"Domena","path":"Ścieżka","type":"Typ","retention":"Przechowywanie","purpose":"Cel","language":"DEFAULT"}],"bannerText":[],"cookies":[],"categories":[],"privacyPopup":[{"id":1345,"popupTitle":"Your Privacy Information","popupMessage":"This is a summary of your privacy settings and consent choices on our website. You can review and modify these settings at any time.","visitorTitle":"Visitor ID","givenConsentTitle":"Consent given on","expiresTitle":"Expires at","withdrawButton":"Withdraw consent","changeSettingsButton":"Change settings","backgroundColor":"#FFFFFF","textColor":"#333333","highlightColor":"#0C5132","language":"en","isDefaultLanguage":true}]};
+    </script>
+
+
+
+    <script>
+        window.cstTcfV2 = {};
+    </script>
+
+
+
+    <script>
+        window.otCKAppData = {"uId":258286,"lowestId":258194,"terms":["cookie_banner","preference_popup","standard_categories","customize_appearance","data_sale_opt_out","policy_generator","auto_scan","show_preference_btn","custom_text_and_color","built_in_themes","custom_banner_width","show_cookie_icon","show_dismiss_btn","google_policy","customer_privacy","show_close_icon","setup_mode","allow_accept_all","preference_design","display_restriction","quick_cookie_selector","admin_mode"],"consentMode":{"have_gtm":true,"gtm":null,"security_storage":false,"functionality_storage":false,"personalization_storage":false,"ad_user_data":false,"ad_personalization":false,"ad_storage":false,"analytics_storage":false,"ads_data_redaction":false,"url_passthrough":false,"enable_gcm":false,"use_template":false,"keep_gtm_setup":true},"consentModeRegions":["AX","AL","AD","AT","BY","BE","BA","BG","HR","CY","CZ","DK","EE","FO","FI","FR","DE","GI","GR","GG","HU","IS","IE","IM","IT","JE","XK","LV","LI","LT","LU","MT","MD","MC","ME","NL","MK","NO","PL","PT","RO","RU","SM","RS","SK","SI","ES","SJ","SE","CH","UA","GB","VA"],"settings":{"id":42134,"shop":"brivpl.myshopify.com","shop_id":"90904199501","message":"🍃 Używamy plików cookie, by strona działała płynnie i była dopasowana do Ciebie.","submit_text":"Zgadzam się","info_text":"Polityka prywatności","text_size":14,"dismiss_text":"Nie teraz","prefrences_text":"Ustawienia","preferences_title":"Kategorie plików cookie","accept_selected_text":"Zaakceptuj wybrane","accept_all_text":"Zaakceptuj wszystkie","title_popup":"Ustawienia plików cookies","mess_popup":"Ta strona korzysta z plików cookies w celu analizy naszego ruchu, personalizacji treści i/lub reklam oraz dostarczania treści wideo. Udostępniamy również informacje dotyczące korzystania z naszej strony partnerom analitycznym i reklamowym, którzy mogą połączyć te informacje z innymi danymi, które podałeś im lub które zebrali podczas korzystania z ich usług.","title":"","google_privacy_text":"Polityka Prywatności Google","impressum_title":"Informacje prawne","permission":"0","show_icon":"0","app_enable":"1","privacy_link":"/policies/privacy-policy","popup_layout":1,"fullwidth_position":2,"corner_position":3,"center_position":1,"show_homepage":"0","show_all":"0","show_all_eu":"1","eu_countries":"[]","cache_time":7,"popup_bgcolor":"#f8f6f2","popup_textcolor":"#333333","more_textcolor":"#333333","submit_bgcolor":"#e85b2c","submit_textcolor":"#FFFFFF","custom_css":"","show_dismiss":"0","show_dismiss_popup":"0","show_prefrences":"1","color_text_popup":"#FFFFFF","dismiss_textcolor":"#333333","dismiss_bgcolor":"#ffffff","close_dismis":"0","prefrences_bgcolor":"#ffffff","prefrences_textcolor":"#333333","accept_selected_text_color":"#333333","accept_selected_bgcolor":"#e4e4e4","accept_all_text_color":"#ffffff","accept_all_bgcolor":"#333333","show_cookies":"1","title_color_popup":"#333333","bgcolor_popup":"#ffffff","show_specific_region":["AX","AL","AD","AT","BY","BE","BA","BG","HR","CY","CZ","DK","EE","FO","FI","FR","DE","GI","GR","GG","HU","IS","IE","IM","IT","JE","XK","LV","LI","LT","LU","MT","MD","MC","ME","NL","MK","NO","PL","PT","RO","RU","SM","RS","SK","SI","ES","SJ","SE","CH","UA","GB","VA"],"style_request_page":"{\"info_bgcolor\":\"#ffffff\",\"show_bgcolor\":\"#2f87e4\",\"edit_bgcolor\":\"#ca2f2f\",\"delete_bgcolor\":\"#770e0e\",\"delete_textcolor\":\"#ffffff\",\"edit_textcolor\":\"#ffffff\",\"show_textcolor\":\"#ffffff\",\"info_textcolor\":\"#000000\",\"info_text_size\":\"13\"}","banner_position":"full","side_position":"left","show_cookies_btn":"0","upgrade_date":"2025-11-09T09:24:27.000Z","theme_name":"CUSTOM","unit_space":"%","popup_width":60,"position_top":0,"position_left":0,"position_right":0,"position_bottom":0,"enable_debugger":"0","regulation_template":null,"is_updated_cookies":"1","script_tagid":null,"google_privacy_link":"https://business.safety.google/privacy/","enable_google_privacy":"0","enable_impressum":"0","impressum_link":"","decline_behavior":"hide_banner_temporarily","leave_site_url":null,"language_template":"pl","text_align":"center","icon_size":25,"button_style":"default","submit_border_color":"#333333","preferences_border_color":"#333333","dismiss_border_color":"#333333","plan_name":"FREE"},"unpublicCookies":[],"rootLink":"https://apps.consentik.com/consentik","shopId":"90904199501","privacyPopup":{"id":1345,"popupTitle":"Your Privacy Information","popupMessage":"This is a summary of your privacy settings and consent choices on our website. You can review and modify these settings at any time.","visitorTitle":"Visitor ID","givenConsentTitle":"Consent given on","expiresTitle":"Expires at","withdrawButton":"Withdraw consent","changeSettingsButton":"Change settings","backgroundColor":"#FFFFFF","textColor":"#333333","highlightColor":"#0C5132","language":"en","isDefaultLanguage":true},"advancedSetting":{"icon_banner_url":null,"button_icon_url":null,"pages_locked":null,"show_close_icon":"0","app_lang":"en","check_list":null,"is_hide_checklist":0,"schedule_enable":"0","schedule_duration":"0","schedule_interval":"daily","schedule_secret":"0","banner_holiday":"0","admin_mode":false,"setup_mode":false,"banner_status":{},"glass_effect":{"enable":false,"blur":50,"opacity":0.6},"quick_show_category":"0","delay_show":0,"gpc":"0","reopen_conf":{"displayAs":"icon","btnText":"Manage cookie","position":"bottom-right","horizontalMargin":10,"verticalMargin":10,"btnColor":"#FFFFFF","btnBg":"#EA9F30","footerLinkEnable":false,"behavior":"banner"},"data_sale_opts":{"active":false,"showOnBanner":true,"showOnPreference":false,"saleLabel":"Do not share/sale my personal data"},"preferences_opts":{"show_table":false,"show_count":false,"type":"necessary","consent":["necessary"]},"buttons_position":{"mobile":{"prefrences":1,"dismiss":2,"submit":3},"desktop":{"prefrences":1,"dismiss":2,"submit":3}},"sklik_rtg_id":null,"microsoft_consent":null,"font_name":"inherit","border_style":"rounded","store_front_metafield_id":null,"block_interaction":{"enable":false,"blur":6,"opacity":0.3},"block_element":{"enable":false,"displayTrigger":false,"triggerText":"Update cookie settings","blockedMessage":"This element was blocked due to your marketing cookie settings."},"shop_locales":{"published":["en"],"unpublished":[],"primary":"en"},"enable_uet":"0","cross_domains":null},"type":"FREE","planId":47,"fromPlus":false,"fromAdvanced":false,"fromPremium":false,"isUnlimited":false,"isFree":true,"isPaid":false};
+        window.cstUseLiquid = window.otCKAppData.uId >= window.otCKAppData.lowestId;
+        if (typeof otCKAppData === 'object') {
+            otCKRootLink = otCKAppData.rootLink;
+            otCKSettings = otCKAppData.settings;
+        }
+        if (window.cstCookiesData != undefined) {
+            window.otCKAppData.cookies = window.cstCookiesData.cookies
+            window.otCKAppData.category = window.cstCookiesData.category
+        }
+        window.otCKRequestDataInfo = window.otCKRequestDataInfo ? window.otCKRequestDataInfo : {};
+    </script>
+
+
+
+<!-- BEGIN app snippet: consent-mode --><script type="load">
+
+    const cstConsentMode = window.otCKAppData?.consentMode;
+
+    if (!!cstConsentMode && cstConsentMode?.enable_gcm) {
+        console.log('GCM LIQUID CALLING...');
+        window['otkConsent'] = cstConsentMode;
+        _cst_gcm_initialize(cstConsentMode)
+    }
+
+
+    function _cst_gcm_initialize(consentMode) {
+        console.log('GCM INITIALIZED...');
+        const canAuto = !consentMode?.have_gtm && !consentMode?.keep_gtm_setup;
+        const trackingIds = consentMode.gtm?.split(',');
+        if (!window.cstUseLiquid || !canAuto) return;
+        console.log('GCM WORKING...');
+
+        /**
+         *
+         * @type {string[]}
+         */
+        const regions = window.otCKAppData.consentModeRegions;
+        const isShowAll = window.otCKAppData?.settings?.show_all === '1';
+        const userRegion = isShowAll ? {} : {region: regions};
+
+        window.cstUserRegion = userRegion;
+        window.otCookiesGCM = {
+            url_passthrough: false,
+            ads_data_redaction: false,
+            config: Object.assign({
+                //Marketing
+                ad_user_data: !consentMode.ad_user_data ? "granted" : "denied",
+                ad_personalization: !consentMode.ad_personalization ? "granted" : "denied",
+                ad_storage: !consentMode.ad_storage ? "granted" : "denied",
+                // analytics
+                analytics_storage: !consentMode.analytics_storage ? "granted" : "denied",
+                // preferences
+                functionality_storage: !consentMode.functionality_storage ? "granted" : "denied",
+                personalization_storage: !consentMode.personalization_storage ? "granted" : "denied",
+                security_storage: !consentMode.security_storage ? "granted" : "denied",
+                cst_default: 'granted',
+                wait_for_update: 500
+            }, userRegion),
+        };
+
+        const rulesScript = document.createElement('script');
+        rulesScript.src = "https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/core.js";
+        const firstChild = document.head.firstChild;
+        document.head.insertBefore(rulesScript, firstChild);
+
+        if (trackingIds?.length > 0 && canAuto) {
+            console.log('GCM TAG INITIALIZED...', trackingIds);
+            for (const key of trackingIds) {
+                const ID = key.trim();
+                if (ID.startsWith('GTM')) {
+                    const GTM = document.createElement('script');
+                    GTM.innerHTML = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${ID}');`
+                    document.head.append(GTM);
+                } else if (ID.startsWith('G')) {
+                    const gtagScript = document.createElement('script');
+                    gtagScript.async = true;
+                    gtagScript.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`;
+                    document.head.append(gtagScript);
+                    const gtagContent = document.createElement('script');
+                    gtagContent.innerHTML = `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '${ID}');`
+                    document.head.append(gtagContent);
+                } else if (ID.startsWith('ca-pub')) {
+                    const tag = document.createElement("script");
+                    tag.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ID}`;
+                    tag.async = true;
+                    document.head.append(tag);
+                } else if (ID.startsWith('AW-')) {
+                    const tag = document.createElement("script");
+                    tag.src = `https://www.googletagmanager.com/gtag/destination?id=${ID}`;
+                    tag.async = true;
+                    document.head.append(tag);
+                }
+            }
+        }
+
+    }
+</script><!-- END app snippet -->
+<!-- BEGIN app snippet: UET --><script type="load">
+    const cstAdvanced = window.otCKAppData?.advancedSetting;
+    const cstUetEnabled = cstAdvanced?.enable_uet === '1';
+    const cstMicrosoftConsent = cstAdvanced?.microsoft_consent;
+
+    if (cstUetEnabled && window.cstUseLiquid && !!cstMicrosoftConsent) {
+        if (cstMicrosoftConsent.hasUET && !!cstMicrosoftConsent.uetId) {
+            !function (e, a, n, t, o) {
+                var c, r, d;
+                e[o] = e[o] || [], c = function () {
+                    var a = {ti: Number(cstMicrosoftConsent.uetId), enableAutoSpaTracking: !0};
+                    a.q = e[o], e[o] = new UET(a), e[o].push("pageLoad")
+                }, (r = a.createElement(n)).src = "//bat.bing.com/bat.js", r.async = 1, r.onload = r.onreadystatechange = function () {
+                    var e = this.readyState;
+                    e && "loaded" !== e && "complete" !== e || (c(), r.onload = r.onreadystatechange = null)
+                }, (d = a.getElementsByTagName(n)[0]).parentNode.insertBefore(r, d)
+            }(window, document, "script", 0, "uetq");
+
+            console.log('UET INITIAL SETTING...');
+        }
+
+        if (cstMicrosoftConsent.hasClarity && !!cstMicrosoftConsent.clarityId) {
+            (function (c, l, a, r, i, t, y) {
+                c[a] = c[a] || function () {
+                    (c[a].q = c[a].q || []).push(arguments)
+                };
+                t = l.createElement(r);
+                t.async = 1;
+                t.src = "https://www.clarity.ms/tag/" + i;
+                y = l.getElementsByTagName(r)[0];
+                y.parentNode.insertBefore(t, y);
+            })(window, document, "clarity", "script", `${cstMicrosoftConsent.clarityId}`);
+            console.log('CLARITY INITIAL SETTING...');
+        }
+        /**
+         * UET Function
+         */
+        window.uetq = window.uetq || [];
+
+        function __cstUetHasCookie(name, values) {
+            return document.cookie.split(";").some((cookie) => {
+                cookie = cookie.trim();
+                return (
+                    cookie.startsWith(name) && values.some((v) => cookie.includes(v))
+                );
+            });
+        }
+
+        function __cstUetSetCookie(name, value, days) {
+            let expires = "";
+            if (typeof value !== "string") {
+                value = JSON.stringify(value);
+            }
+            let expiredDate = window.otCookiesExpiredDate;
+            if (days) {
+                expiredDate = days;
+            }
+            let date = new Date();
+            date.setTime(date.getTime() + expiredDate * 24 * 60 * 60 * 1000);
+            expires = "; expires=" + date.toUTCString();
+            document.cookie = name + "=" + value + expires + "; path=/";
+        }
+
+        function _otkBingConsent() {
+            if (typeof window.uetq !== 'undefined') {
+                console.log('UET CALLING...');
+
+                const isAccepted = __cstUetHasCookie(window.otCurrentCookieName, [
+                    "marketing",
+                    "analytics"
+                ]);
+                __cstUetSetCookie("_uetmsdns", !isAccepted ? 1 : 0);
+                window.uetq.push("consent", "default", {
+                    ad_storage: "denied"
+                });
+                if (isAccepted) {
+                    window.uetq.push("consent", "update", {
+                        ad_storage: "granted"
+                    });
+                }
+            }
+        }
+
+        function _otkClarityConsent() {
+
+            if (typeof window.clarity !== 'undefined') {
+                console.log('CLARITY CALLING...');
+                const isAccepted = __cstUetHasCookie(window.otCurrentCookieName, [
+                    "marketing",
+                    "analytics"
+                ]);
+                __cstUetSetCookie("_claritymsdns", !isAccepted ? 1 : 0);
+
+                window.clarity("consentv2", {
+                    ad_Storage: "denied",
+                    analytics_Storage: "denied"
+                });
+                if (isAccepted) {
+                    window.clarity("consentv2", {
+                        ad_Storage: "granted",
+                        analytics_Storage: "granted"
+                    });
+                }
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            _otkBingConsent()
+            _otkClarityConsent()
+        })
+    }
+
+</script><!-- END app snippet -->
+
+
+    <!-- BEGIN app snippet: source -->
+<script  type="load" d-src="https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/cst.js"></script>
+<link type="text/css" d-href="https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/main.css" rel="stylesheet">
+
+<script type="load">
+  function otLoadSource(fileName,isCSS = false) {
+        const fileUrl  = isCSS ?  otGetResouceFile(fileName, isCSS) : otGetResouceFile(fileName)
+        isCSS ? otLoadCSS(fileUrl) : otLoadScript(fileUrl)
+    }
+
+    function otLoadScript(url, callback = () => {}) {
+      var script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = url;
+      script.defer = true;
+
+      if (script.readyState) {  // IE
+          script.onreadystatechange = function() {
+              if (script.readyState == 'loaded' || script.readyState == 'complete') {
+                  script.onreadystatechange = null;
+                  callback();
+              }
+          };
+      } else {  // Other browsers
+          script.onload = function() {
+              callback();
+          };
+      }
+
+      document.getElementsByTagName('head')[0].appendChild(script);
+    }
+    function otLoadCSS(href) {
+        const cssLink = document.createElement("link");
+        cssLink.href = href;
+        cssLink.rel = "stylesheet";
+        cssLink.type = "text/css";
+
+        const body = document.getElementsByTagName("body")[0];
+        body.appendChild(cssLink);
+    }
+
+    function otGetResouceFile(fileName, isCSS) {
+      const listFile = [{
+        key: 'full',
+        url: "https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/full.js",
+        css: "https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/full.css",
+      },{
+        key: 'corner',
+        url: "https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/corner.js",
+        css: "https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/corner.css",
+      },{
+        key: 'sidebar',
+        url: "https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/sidebar.js",
+        css: "https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/sidebar.css",
+      },{
+        key: 'center',
+        url: "https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/center.js",
+        css: "https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/center.css",
+      },
+      {
+        key: 'custom',
+        url: "https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/custom.js",
+        css: "https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/custom.css",
+      },
+      {
+        key: 'main',
+        url: "",
+        css: "https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/main.css",
+      },
+      {
+        key: 'dataRequest',
+        url: "https://cdn.shopify.com/extensions/019a6c05-cd6a-70a9-ab8d-65c088766448/consentik-ex-251110.0/assets/dataRequest.js",
+      },
+    ]
+    const fileURL = listFile.find(item => item.key === fileName)
+    if(isCSS)  {
+      return fileURL.css
+    }
+    return fileURL.url
+    }
+</script>
+<!-- END app snippet -->
+
+
+
+
+
+
+    <script>
+        window.otIsSetupMode = false
+    </script>
+
+
+
+
+<!-- END app block -->

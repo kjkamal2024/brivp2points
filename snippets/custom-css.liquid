@@ -1,0 +1,31 @@
+<style>
+html:not(.xh) .save-percentage-badge-inner img,
+html:not(.xh) .template-index .fbundle-wrapper img {
+    opacity: 0;
+}    
+html:not(.xh) .image-flavour::before {
+    background: unset !important;
+}
+html:not(.scld) .instant-reveal--transform-fade {
+    opacity: 1 !important;
+    transform: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+    html:not(.scld) .scroll-trigger.animate--fade-in, 
+    html:not(.scld) .scroll-trigger.animate--slide-in {
+        opacity: 1 !important;
+    }
+    html:not(.scld) .scroll-trigger.animate--slide-in {
+        transform: none !important;
+    }    
+    html:not(.xh) .scroll-trigger:not(.scroll-trigger--offscreen).animate--slide-in {
+        animation: none !important;
+    }    
+}
+html:not(.scld) .flavour-block--inner:not(.slick-initialized) {
+    overflow: hidden;
+}
+html:not(.scld) .instant-slider:not(.instant-slider-initialized ) .instant-slider-wrapper .instant-slider-slide:nth-child(n+2) {
+    display: none;
+}
+</style>
